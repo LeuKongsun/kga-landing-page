@@ -173,6 +173,9 @@ const ToolDetail = ({ slug }) => {
                 </section>
               )}
 
+              {/* Sits right after Overview. Renders nothing until a YouTube id is set on this tool. */}
+              <ToolVideo youtubeId={tool.youtubeId} title={tool.name} />
+
               {tool.usage?.length > 0 && (
                 <section aria-labelledby="usage-heading" id="section-usage" className="mt-12 scroll-mt-28">
                   <SectionHeading id="usage-heading">{t(UI.usage, language)}</SectionHeading>
@@ -234,9 +237,6 @@ const ToolDetail = ({ slug }) => {
                   <DocBlocks blocks={tool.licensing} marker="info" />
                 </section>
               )}
-
-              {/* Renders nothing until a YouTube id is set on this tool. */}
-              <ToolVideo youtubeId={tool.youtubeId} title={tool.name} />
 
               {tool.seeAlso?.length > 0 && (
                 <section aria-labelledby="see-also-heading" className="mt-12">

@@ -175,7 +175,7 @@ export const tools = [
     group: "datacreation",
     name: "Create Line Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-qSVnzBuOys",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Create Line",
@@ -410,7 +410,7 @@ export const tools = [
     group: "datacreation",
     name: "Create Point Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-qSVnzBuOys",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Create Point",
@@ -645,7 +645,7 @@ export const tools = [
     group: "datacreation",
     name: "Create Polygon Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-qSVnzBuOys",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Create Polygon",
@@ -880,7 +880,7 @@ export const tools = [
     group: "datacreation",
     name: "Migrate Data from MDB",
     status: "full",
-    youtubeId: null,
+    youtubeId: "L8A60a_b1U0",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Migrate Data from MDB",
@@ -1030,7 +1030,7 @@ export const tools = [
     group: "datacreation",
     name: "Point To Polygon",
     status: "full",
-    youtubeId: null,
+    youtubeId: "gLRpfeE5H9o",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Point To Polygon",
@@ -1318,7 +1318,7 @@ export const tools = [
     group: "datacreation",
     name: "Polygon To Boundary Point",
     status: "full",
-    youtubeId: null,
+    youtubeId: "h8Nj7jeLOXo",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Polygon To Boundary Point",
@@ -1465,7 +1465,7 @@ export const tools = [
     group: "datacreation",
     name: "Polygon To Central Point",
     status: "full",
-    youtubeId: null,
+    youtubeId: "hH5T1uMBrU8",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Polygon To Central Point",
@@ -1638,7 +1638,7 @@ export const tools = [
     group: "datacreation",
     name: "Polygon To Line (multiple)",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Mm1uPoWLTRE",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Polygon To Line (multiple)",
@@ -1812,7 +1812,7 @@ export const tools = [
     group: "datacreation",
     name: "Polygon to Map Series",
     status: "full",
-    youtubeId: null,
+    youtubeId: "aqr9uaMaPfE",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Polygon to Map Series",
@@ -2018,7 +2018,7 @@ export const tools = [
     group: "datacreation",
     name: "Quick Template — Line Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "qRFklze02EM",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Line Layer",
@@ -2118,7 +2118,7 @@ export const tools = [
     group: "datacreation",
     name: "Quick Template — Point Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "qRFklze02EM",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Point Layer",
@@ -2218,7 +2218,7 @@ export const tools = [
     group: "datacreation",
     name: "Quick Template — Polygon Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "qRFklze02EM",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Polygon Layer",
@@ -2318,7 +2318,7 @@ export const tools = [
     group: "datamanagement",
     name: "Add Open Data and Basemap",
     status: "full",
-    youtubeId: null,
+    youtubeId: "o2V68BNl5bs",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Add Open Data and Basemap",
@@ -3023,146 +3023,11 @@ export const tools = [
     ]
   },
   {
-    slug: "apply-excel-edits",
-    group: "datamanagement",
-    name: "Apply Excel Edits",
-    status: "full",
-    youtubeId: null,
-    interactive: true,
-    toolType: "Custom dialog",
-    ribbonPath: null,
-    actsOn: [],
-    summary: {
-      km: "អាន workbook ដែលបង្កើតដោយ Edit in Excel រួចរុញតម្លៃដែលបានកែ ត្រឡប់ចូល feature class ដើមវិញ។",
-      en: "Reads the workbook produced by Edit in Excel and pushes the changed values back into the original feature class."
-    },
-    body: [
-      {
-        type: "paragraph",
-        text: "This is step 3 of the Excel round trip. It cannot be used on its own — it requires an active editing session started by [Edit in Excel](EditInExcel.md), and reports *\"No active Excel editing session found.\"* otherwise."
-      }
-    ],
-    usage: [
-      {
-        type: "list",
-        items: [
-          "**Save and close the workbook in Excel before applying.** An open workbook may be locked or hold unsaved changes, and the apply step reads the file from disk.",
-          "Rows are matched back to features by `OBJECTID`. If the workbook's columns were added, removed, or reordered, or the `OBJECTID` values were altered, the match fails or — worse — writes values to the wrong features. Edit values in place only.",
-          "Two [Settings](ExcelEditorSettings.md) options govern how the apply step behaves, and both are worth setting before you rely on this tool:"
-        ]
-      },
-      {
-        type: "table",
-        head: [
-          "Setting",
-          "Effect"
-        ],
-        rows: [
-          [
-            "**Create backup before applying edits**",
-            "Backs up the feature class first. Leave this on — it is the only straightforward way back from a bad apply."
-          ],
-          [
-            "**Skip invalid rows (otherwise abort all)**",
-            "Decides whether a bad row is skipped or the whole apply is abandoned"
-          ]
-        ]
-      },
-      {
-        type: "list",
-        items: [
-          {
-            text: "**Skip invalid rows** is a real trade-off: Leave it unchecked when the edit must be all-or-nothing; check it when a few known-bad rows should not block a large legitimate edit.",
-            items: [
-              "**Checked** — valid rows are written and invalid ones are reported and skipped. You get most of the edit, but the data ends up partly updated, and you must act on the skipped rows.",
-              "**Unchecked** — the entire apply aborts on the first invalid row, leaving the feature class exactly as it was. Nothing is half-done, but nothing is applied either."
-            ]
-          },
-          "Review the report after the run. It states what was applied and what was skipped."
-        ]
-      }
-    ],
-    extra: [],
-    parameters: [
-      {
-        title: null,
-        nameLabel: "Input",
-        showType: false,
-        blocks: [
-          {
-            type: "paragraph",
-            text: "This tool has no dialog. It acts on the active Excel editing session, using the options in [Settings](ExcelEditorSettings.md)."
-          }
-        ],
-        rows: [
-          {
-            name: "Active editing session",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "The session started by [Edit in Excel](EditInExcel.md). Required."
-              }
-            ]
-          },
-          {
-            name: "Create backup before applying edits",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "From [Settings](ExcelEditorSettings.md). Backs up the feature class first."
-              }
-            ]
-          },
-          {
-            name: "Skip invalid rows (otherwise abort all)",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "From [Settings](ExcelEditorSettings.md). Skips bad rows, or aborts the whole apply."
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    steps: [
-      {
-        type: "steps",
-        items: [
-          "Confirm **Create backup before applying edits** is enabled in [Settings](ExcelEditorSettings.md).",
-          "In Excel, save the workbook and close it.",
-          "In ArcGIS Pro, on the **KGA Toolbox** tab, in the **Necessary Edit Tools** group, open the **Edit in Excel** menu and click **Apply Excel Edits**.",
-          "Read the report. Note any rows that were skipped.",
-          "Check the attribute table and confirm the values are as intended.",
-          "If rows were skipped, correct them in the workbook and apply again."
-        ]
-      }
-    ],
-    licensing: [
-      {
-        type: "paragraph",
-        text: "Requires an active KGA Toolbox license. The tool validates the license before running."
-      }
-    ],
-    environments: [],
-    seeAlso: [
-      "edit-in-excel",
-      "excel-editor-settings",
-      "edit-table"
-    ]
-  },
-  {
     slug: "batch-add-field",
     group: "datamanagement",
     name: "Batch Add Field",
     status: "full",
-    youtubeId: null,
+    youtubeId: "dWQCrt1KftM",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ Batch Add Field",
@@ -3298,7 +3163,7 @@ export const tools = [
     group: "datamanagement",
     name: "Boundary XY to Excel",
     status: "full",
-    youtubeId: null,
+    youtubeId: "I9_PXe9gOqg",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ Boundary XY to Excel",
@@ -3549,7 +3414,7 @@ export const tools = [
     group: "datamanagement",
     name: "Coordinate Converter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "RpxW0nnm7yQ",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ Coordinate Converter",
@@ -3939,7 +3804,7 @@ export const tools = [
     group: "datamanagement",
     name: "Copy Features",
     status: "full",
-    youtubeId: null,
+    youtubeId: "TabRK5YomsY",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Copy Features",
@@ -4322,7 +4187,7 @@ export const tools = [
     group: "datamanagement",
     name: "Create Layer Package",
     status: "full",
-    youtubeId: null,
+    youtubeId: "DcC8gkO55Ik",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Create Layer Package",
@@ -4452,7 +4317,7 @@ export const tools = [
     group: "datamanagement",
     name: "Detect Overlap Across Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-bQNCsYX1UQ",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Feature ▸ Detect Overlap Across Layer",
@@ -4511,7 +4376,7 @@ export const tools = [
     group: "datamanagement",
     name: "Detect Overlap/Gap",
     status: "full",
-    youtubeId: null,
+    youtubeId: "0Lfmo7y5fv8",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Feature ▸ Detect Overlap/Gap",
@@ -4832,7 +4697,7 @@ export const tools = [
     group: "datamanagement",
     name: "Edit in Excel",
     status: "full",
-    youtubeId: null,
+    youtubeId: "evfAUfUvFaw",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Necessary Edit Tools ▸ Edit in Excel ▸ Edit in Excel",
@@ -4980,8 +4845,357 @@ export const tools = [
     seeAlso: [
       "apply-excel-edits",
       "excel-editor-settings",
-      "edit-table",
       "boundary-xy-to-excel"
+    ]
+  },
+  {
+    slug: "apply-excel-edits",
+    group: "datamanagement",
+    name: "Apply Excel Edits",
+    status: "full",
+    youtubeId: "evfAUfUvFaw",
+    interactive: true,
+    toolType: "Custom dialog",
+    ribbonPath: null,
+    actsOn: [],
+    summary: {
+      km: "អាន workbook ដែលបង្កើតដោយ Edit in Excel រួចរុញតម្លៃដែលបានកែ ត្រឡប់ចូល feature class ដើមវិញ។",
+      en: "Reads the workbook produced by Edit in Excel and pushes the changed values back into the original feature class."
+    },
+    body: [
+      {
+        type: "paragraph",
+        text: "This is step 3 of the Excel round trip. It cannot be used on its own — it requires an active editing session started by [Edit in Excel](EditInExcel.md), and reports *\"No active Excel editing session found.\"* otherwise."
+      }
+    ],
+    usage: [
+      {
+        type: "list",
+        items: [
+          "**Save and close the workbook in Excel before applying.** An open workbook may be locked or hold unsaved changes, and the apply step reads the file from disk.",
+          "Rows are matched back to features by `OBJECTID`. If the workbook's columns were added, removed, or reordered, or the `OBJECTID` values were altered, the match fails or — worse — writes values to the wrong features. Edit values in place only.",
+          "Two [Settings](ExcelEditorSettings.md) options govern how the apply step behaves, and both are worth setting before you rely on this tool:"
+        ]
+      },
+      {
+        type: "table",
+        head: [
+          "Setting",
+          "Effect"
+        ],
+        rows: [
+          [
+            "**Create backup before applying edits**",
+            "Backs up the feature class first. Leave this on — it is the only straightforward way back from a bad apply."
+          ],
+          [
+            "**Skip invalid rows (otherwise abort all)**",
+            "Decides whether a bad row is skipped or the whole apply is abandoned"
+          ]
+        ]
+      },
+      {
+        type: "list",
+        items: [
+          {
+            text: "**Skip invalid rows** is a real trade-off: Leave it unchecked when the edit must be all-or-nothing; check it when a few known-bad rows should not block a large legitimate edit.",
+            items: [
+              "**Checked** — valid rows are written and invalid ones are reported and skipped. You get most of the edit, but the data ends up partly updated, and you must act on the skipped rows.",
+              "**Unchecked** — the entire apply aborts on the first invalid row, leaving the feature class exactly as it was. Nothing is half-done, but nothing is applied either."
+            ]
+          },
+          "Review the report after the run. It states what was applied and what was skipped."
+        ]
+      }
+    ],
+    extra: [],
+    parameters: [
+      {
+        title: null,
+        nameLabel: "Input",
+        showType: false,
+        blocks: [
+          {
+            type: "paragraph",
+            text: "This tool has no dialog. It acts on the active Excel editing session, using the options in [Settings](ExcelEditorSettings.md)."
+          }
+        ],
+        rows: [
+          {
+            name: "Active editing session",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "The session started by [Edit in Excel](EditInExcel.md). Required."
+              }
+            ]
+          },
+          {
+            name: "Create backup before applying edits",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "From [Settings](ExcelEditorSettings.md). Backs up the feature class first."
+              }
+            ]
+          },
+          {
+            name: "Skip invalid rows (otherwise abort all)",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "From [Settings](ExcelEditorSettings.md). Skips bad rows, or aborts the whole apply."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    steps: [
+      {
+        type: "steps",
+        items: [
+          "Confirm **Create backup before applying edits** is enabled in [Settings](ExcelEditorSettings.md).",
+          "In Excel, save the workbook and close it.",
+          "In ArcGIS Pro, on the **KGA Toolbox** tab, in the **Necessary Edit Tools** group, open the **Edit in Excel** menu and click **Apply Excel Edits**.",
+          "Read the report. Note any rows that were skipped.",
+          "Check the attribute table and confirm the values are as intended.",
+          "If rows were skipped, correct them in the workbook and apply again."
+        ]
+      }
+    ],
+    licensing: [
+      {
+        type: "paragraph",
+        text: "Requires an active KGA Toolbox license. The tool validates the license before running."
+      }
+    ],
+    environments: [],
+    seeAlso: [
+      "edit-in-excel",
+      "excel-editor-settings"
+    ]
+  },
+  {
+    slug: "excel-editor-settings",
+    group: "datamanagement",
+    name: "Settings (Excel Editor)",
+    status: "full",
+    youtubeId: "evfAUfUvFaw",
+    interactive: true,
+    toolType: "Custom dialog",
+    ribbonPath: "KGA Toolbox ▸ Necessary Edit Tools ▸ Edit in Excel ▸ Settings",
+    actsOn: [],
+    summary: {
+      km: "កំណត់រចនាសម្ព័ន្ធការនាំចេញ-នាំចូល Excel — កន្លែងសរសេរ workbook អ្វីដែលវាផ្ទុក និងរបៀបផ្ទៀងផ្ទាត់ការកែពេលអនុវត្ត។",
+      en: "Configures the Excel attribute editing round trip — where workbooks are written, what they contain, and how edits are validated when applied."
+    },
+    body: [
+      {
+        type: "paragraph",
+        text: "These settings govern the behaviour of [Edit in Excel](EditInExcel.md) and [Apply Excel Edits](ApplyExcelEdits.md). Set them once before using either."
+      }
+    ],
+    usage: [
+      {
+        type: "list",
+        items: [
+          "**Export Location** is the folder workbooks are written to. Leaving it empty uses the system temp directory, as the dialog notes. Set a real folder for work that spans more than one session — the operating system can clear temp files, taking an in-progress edit with them.",
+          "**Export Options** shape the workbook:"
+        ]
+      },
+      {
+        type: "table",
+        head: [
+          "Option",
+          "Effect"
+        ],
+        rows: [
+          [
+            "**Show OBJECTID column (read-only)**",
+            "Includes `OBJECTID` as a read-only column. Worth enabling: it makes visible the key the apply step matches on, so it is obvious that those values must not be edited."
+          ],
+          [
+            "**Apply domain value dropdowns in Excel**",
+            "Turns coded-value domains into Excel dropdowns, keeping entry within the permitted values and preventing rows the apply step would reject."
+          ],
+          [
+            "**Max records (0 = unlimited)**",
+            "Caps the exported row count. **Check this before exporting a large layer** — a cap below the layer's row count means only part of the data is exported, and only that part will be edited."
+          ]
+        ]
+      },
+      {
+        type: "list",
+        items: [
+          "**Import Options** govern the apply step:"
+        ]
+      },
+      {
+        type: "table",
+        head: [
+          "Option",
+          "Effect"
+        ],
+        rows: [
+          [
+            "**Create backup before applying edits**",
+            "Backs up the feature class before writing. Leave this on — it is the practical way back from a bad apply."
+          ],
+          [
+            "**Skip invalid rows (otherwise abort all)**",
+            "Unchecked, the whole apply aborts on the first invalid row and the feature class is untouched. Checked, valid rows are written and bad ones reported, leaving the data partly updated."
+          ]
+        ]
+      },
+      {
+        type: "list",
+        items: [
+          "**Reset Defaults** restores the original settings.",
+          "The two most consequential choices are **Max records** (which can silently limit what you export) and **Skip invalid rows** (which decides whether a failed apply leaves the data whole or partly changed)."
+        ]
+      }
+    ],
+    extra: [],
+    parameters: [
+      {
+        title: null,
+        nameLabel: "Control",
+        showType: false,
+        blocks: [],
+        rows: [
+          {
+            name: "Export Location",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "The folder workbooks are written to. Empty means the system temp directory."
+              }
+            ]
+          },
+          {
+            name: "Browse...",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Browses for the export folder."
+              }
+            ]
+          },
+          {
+            name: "Show OBJECTID column (read-only)",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Includes `OBJECTID` in the workbook as a read-only column."
+              }
+            ]
+          },
+          {
+            name: "Apply domain value dropdowns in Excel",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Renders coded-value domains as Excel dropdowns."
+              }
+            ]
+          },
+          {
+            name: "Max records (0 = unlimited)",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "The maximum number of rows exported. `0` means no limit."
+              }
+            ]
+          },
+          {
+            name: "Create backup before applying edits",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Backs up the feature class before the apply step writes to it."
+              }
+            ]
+          },
+          {
+            name: "Skip invalid rows (otherwise abort all)",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Skips invalid rows instead of aborting the whole apply."
+              }
+            ]
+          },
+          {
+            name: "Reset Defaults",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Restores the original settings."
+              }
+            ]
+          },
+          {
+            name: "OK",
+            optional: false,
+            type: "",
+            description: [
+              {
+                type: "paragraph",
+                text: "Saves the settings."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    steps: [
+      {
+        type: "steps",
+        items: [
+          "On the **KGA Toolbox** tab, in the **Necessary Edit Tools** group, open the **Edit in Excel** menu and click **Settings**.",
+          "Click **Browse...** and set an **Export Location** in a real folder, not the temp directory.",
+          "Check **Show OBJECTID column (read-only)** and **Apply domain value dropdowns in Excel**.",
+          "Set **Max records** to `0` unless you deliberately want to cap the export.",
+          "Check **Create backup before applying edits**.",
+          "Leave **Skip invalid rows** unchecked for an all-or-nothing apply, or check it to let a large edit proceed past a few bad rows.",
+          "Click **OK**."
+        ]
+      }
+    ],
+    licensing: [
+      {
+        type: "paragraph",
+        text: "Requires an active KGA Toolbox license. The tool validates the license before running."
+      }
+    ],
+    environments: [],
+    seeAlso: [
+      "edit-in-excel",
+      "apply-excel-edits"
     ]
   },
   {
@@ -4989,7 +5203,7 @@ export const tools = [
     group: "datamanagement",
     name: "Export to CAD",
     status: "full",
-    youtubeId: null,
+    youtubeId: "PSLgIWKT7Pc",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Export to CAD",
@@ -5126,7 +5340,7 @@ export const tools = [
     group: "datamanagement",
     name: "Find Duplicate",
     status: "full",
-    youtubeId: null,
+    youtubeId: "70kGfWbJ8qU",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Feature ▸ Find Duplicate",
@@ -5380,7 +5594,7 @@ export const tools = [
     group: "datamanagement",
     name: "Generate Boundary Line",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Hfz54fKoe_0",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Generate Boundary Line",
@@ -5595,7 +5809,7 @@ export const tools = [
     group: "datamanagement",
     name: "Generate Boundary Point",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Hfz54fKoe_0",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Generate Boundary Point",
@@ -5808,7 +6022,7 @@ export const tools = [
     group: "datamanagement",
     name: "Generate Boundary Point and Line",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Hfz54fKoe_0",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Generate Boundary Point and Line",
@@ -6034,7 +6248,7 @@ export const tools = [
     group: "datamanagement",
     name: "Generate Line Vertices",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Hfz54fKoe_0",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Generate Line Vertices",
@@ -6248,7 +6462,7 @@ export const tools = [
     group: "datamanagement",
     name: "Generate Polygon Central Point",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Hfz54fKoe_0",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Generate Polygon Central Point",
@@ -6461,7 +6675,7 @@ export const tools = [
     group: "datamanagement",
     name: "ID-Based CSV Exporter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "p5dtMgKd3hY",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ ID-Based CSV Exporter",
@@ -6606,7 +6820,7 @@ export const tools = [
     group: "datamanagement",
     name: "Imagery Downloader",
     status: "full",
-    youtubeId: null,
+    youtubeId: "sPAy7jorw64",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Imagery Downloader",
@@ -6962,7 +7176,7 @@ export const tools = [
     group: "datamanagement",
     name: "Import KML file",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-MfrgwnXco4",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Import KML file",
@@ -7214,7 +7428,7 @@ export const tools = [
     group: "datamanagement",
     name: "Khmer Font Converter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "8QZc7vVDePo",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ Khmer Font Converter",
@@ -7377,7 +7591,7 @@ export const tools = [
     group: "datamanagement",
     name: "Open Layer Package",
     status: "full",
-    youtubeId: null,
+    youtubeId: "DcC8gkO55Ik",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Conversion Tool ▸ Open Layer Package",
@@ -7500,7 +7714,7 @@ export const tools = [
     group: "datamanagement",
     name: "Select To Enter Value",
     status: "full",
-    youtubeId: null,
+    youtubeId: "rRBtP7PqXOU",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ Select To Enter Value",
@@ -7703,225 +7917,7 @@ export const tools = [
     seeAlso: [
       "add-value-to-fields",
       "default-value-filler",
-      "attribute-reclassifier",
-      "edit-table"
-    ]
-  },
-  {
-    slug: "excel-editor-settings",
-    group: "datamanagement",
-    name: "Settings (Excel Editor)",
-    status: "full",
-    youtubeId: null,
-    interactive: true,
-    toolType: "Custom dialog",
-    ribbonPath: "KGA Toolbox ▸ Necessary Edit Tools ▸ Edit in Excel ▸ Settings",
-    actsOn: [],
-    summary: {
-      km: "កំណត់រចនាសម្ព័ន្ធការនាំចេញ-នាំចូល Excel — កន្លែងសរសេរ workbook អ្វីដែលវាផ្ទុក និងរបៀបផ្ទៀងផ្ទាត់ការកែពេលអនុវត្ត។",
-      en: "Configures the Excel attribute editing round trip — where workbooks are written, what they contain, and how edits are validated when applied."
-    },
-    body: [
-      {
-        type: "paragraph",
-        text: "These settings govern the behaviour of [Edit in Excel](EditInExcel.md) and [Apply Excel Edits](ApplyExcelEdits.md). Set them once before using either."
-      }
-    ],
-    usage: [
-      {
-        type: "list",
-        items: [
-          "**Export Location** is the folder workbooks are written to. Leaving it empty uses the system temp directory, as the dialog notes. Set a real folder for work that spans more than one session — the operating system can clear temp files, taking an in-progress edit with them.",
-          "**Export Options** shape the workbook:"
-        ]
-      },
-      {
-        type: "table",
-        head: [
-          "Option",
-          "Effect"
-        ],
-        rows: [
-          [
-            "**Show OBJECTID column (read-only)**",
-            "Includes `OBJECTID` as a read-only column. Worth enabling: it makes visible the key the apply step matches on, so it is obvious that those values must not be edited."
-          ],
-          [
-            "**Apply domain value dropdowns in Excel**",
-            "Turns coded-value domains into Excel dropdowns, keeping entry within the permitted values and preventing rows the apply step would reject."
-          ],
-          [
-            "**Max records (0 = unlimited)**",
-            "Caps the exported row count. **Check this before exporting a large layer** — a cap below the layer's row count means only part of the data is exported, and only that part will be edited."
-          ]
-        ]
-      },
-      {
-        type: "list",
-        items: [
-          "**Import Options** govern the apply step:"
-        ]
-      },
-      {
-        type: "table",
-        head: [
-          "Option",
-          "Effect"
-        ],
-        rows: [
-          [
-            "**Create backup before applying edits**",
-            "Backs up the feature class before writing. Leave this on — it is the practical way back from a bad apply."
-          ],
-          [
-            "**Skip invalid rows (otherwise abort all)**",
-            "Unchecked, the whole apply aborts on the first invalid row and the feature class is untouched. Checked, valid rows are written and bad ones reported, leaving the data partly updated."
-          ]
-        ]
-      },
-      {
-        type: "list",
-        items: [
-          "**Reset Defaults** restores the original settings.",
-          "The two most consequential choices are **Max records** (which can silently limit what you export) and **Skip invalid rows** (which decides whether a failed apply leaves the data whole or partly changed)."
-        ]
-      }
-    ],
-    extra: [],
-    parameters: [
-      {
-        title: null,
-        nameLabel: "Control",
-        showType: false,
-        blocks: [],
-        rows: [
-          {
-            name: "Export Location",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "The folder workbooks are written to. Empty means the system temp directory."
-              }
-            ]
-          },
-          {
-            name: "Browse...",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Browses for the export folder."
-              }
-            ]
-          },
-          {
-            name: "Show OBJECTID column (read-only)",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Includes `OBJECTID` in the workbook as a read-only column."
-              }
-            ]
-          },
-          {
-            name: "Apply domain value dropdowns in Excel",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Renders coded-value domains as Excel dropdowns."
-              }
-            ]
-          },
-          {
-            name: "Max records (0 = unlimited)",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "The maximum number of rows exported. `0` means no limit."
-              }
-            ]
-          },
-          {
-            name: "Create backup before applying edits",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Backs up the feature class before the apply step writes to it."
-              }
-            ]
-          },
-          {
-            name: "Skip invalid rows (otherwise abort all)",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Skips invalid rows instead of aborting the whole apply."
-              }
-            ]
-          },
-          {
-            name: "Reset Defaults",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Restores the original settings."
-              }
-            ]
-          },
-          {
-            name: "OK",
-            optional: false,
-            type: "",
-            description: [
-              {
-                type: "paragraph",
-                text: "Saves the settings."
-              }
-            ]
-          }
-        ]
-      }
-    ],
-    steps: [
-      {
-        type: "steps",
-        items: [
-          "On the **KGA Toolbox** tab, in the **Necessary Edit Tools** group, open the **Edit in Excel** menu and click **Settings**.",
-          "Click **Browse...** and set an **Export Location** in a real folder, not the temp directory.",
-          "Check **Show OBJECTID column (read-only)** and **Apply domain value dropdowns in Excel**.",
-          "Set **Max records** to `0` unless you deliberately want to cap the export.",
-          "Check **Create backup before applying edits**.",
-          "Leave **Skip invalid rows** unchecked for an all-or-nothing apply, or check it to let a large edit proceed past a few bad rows.",
-          "Click **OK**."
-        ]
-      }
-    ],
-    licensing: [
-      {
-        type: "paragraph",
-        text: "Requires an active KGA Toolbox license. The tool validates the license before running."
-      }
-    ],
-    environments: [],
-    seeAlso: [
-      "edit-in-excel",
-      "apply-excel-edits",
-      "edit-table"
+      "attribute-reclassifier"
     ]
   },
   {
@@ -7929,7 +7925,7 @@ export const tools = [
     group: "datamanagement",
     name: "Show Selected Only",
     status: "full",
-    youtubeId: null,
+    youtubeId: "pbDjk0rUSo0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Feature ▸ Query Feature ▸ Show Selected Only",
@@ -8023,7 +8019,7 @@ export const tools = [
     group: "vectoriq",
     name: "Add multiple Fields",
     status: "full",
-    youtubeId: null,
+    youtubeId: "ne_KM31TWg0",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ Add multiple Fields",
@@ -8202,7 +8198,7 @@ export const tools = [
     group: "vectoriq",
     name: "Add value to fields",
     status: "full",
-    youtubeId: null,
+    youtubeId: "15DKx-jJvQA",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ Add value to fields",
@@ -8371,7 +8367,7 @@ export const tools = [
     group: "vectoriq",
     name: "Attribute Reclassifier",
     status: "full",
-    youtubeId: null,
+    youtubeId: "B79Qv3YGnDY",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Analyze ▸ Attribute Reclassifier",
@@ -8567,7 +8563,7 @@ export const tools = [
     group: "vectoriq",
     name: "Attribute Value Combiner",
     status: "full",
-    youtubeId: null,
+    youtubeId: "BGxd1MI3ecQ",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ Attribute Value Combiner",
@@ -8741,7 +8737,7 @@ export const tools = [
     group: "vectoriq",
     name: "Batch Export",
     status: "full",
-    youtubeId: null,
+    youtubeId: "xsDjDfnbk0g",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Extract ▸ Batch Export",
@@ -8904,7 +8900,7 @@ export const tools = [
     group: "vectoriq",
     name: "Database Structure Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "esn_29iiK0Y",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Database Structure Builder",
@@ -9204,7 +9200,7 @@ export const tools = [
     group: "vectoriq",
     name: "Default Value Filler",
     status: "full",
-    youtubeId: null,
+    youtubeId: "WAWbICrm7Gk",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Attribute ▸ Default Value Filler",
@@ -9440,7 +9436,7 @@ export const tools = [
     group: "vectoriq",
     name: "Direction Selector",
     status: "full",
-    youtubeId: null,
+    youtubeId: "vWZqzls5EEg",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Select ▸ Direction Selector",
@@ -9594,7 +9590,7 @@ export const tools = [
     group: "vectoriq",
     name: "Feature Percentage",
     status: "full",
-    youtubeId: null,
+    youtubeId: "cAdmDO6zD9U",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Calculation ▸ Feature Percentage",
@@ -9774,7 +9770,7 @@ export const tools = [
     group: "vectoriq",
     name: "ID Generator",
     status: "full",
-    youtubeId: null,
+    youtubeId: "lfUxlbWy0Oc",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ ID Generator",
@@ -9946,7 +9942,7 @@ export const tools = [
     group: "vectoriq",
     name: "Nearest Feature Distance",
     status: "full",
-    youtubeId: null,
+    youtubeId: "NrPStOAjMjQ",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Select ▸ Nearest Feature Distance",
@@ -10113,7 +10109,7 @@ export const tools = [
     group: "vectoriq",
     name: "Pivot Table Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "KBM1IKzu3BQ",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Analyze ▸ Pivot Table Builder",
@@ -10297,7 +10293,7 @@ export const tools = [
     group: "vectoriq",
     name: "Rename Field",
     status: "full",
-    youtubeId: null,
+    youtubeId: "oS5cF0bekYc",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ Rename Field",
@@ -10439,7 +10435,7 @@ export const tools = [
     group: "vectoriq",
     name: "Shape Metrics",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Ly5OixWcum4",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Analyze ▸ Shape Metrics",
@@ -10605,7 +10601,7 @@ export const tools = [
     group: "vectoriq",
     name: "Smart Extract",
     status: "full",
-    youtubeId: null,
+    youtubeId: "FnPpzZXfB4E",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Extract ▸ Smart Extract",
@@ -10826,7 +10822,7 @@ export const tools = [
     group: "vectoriq",
     name: "Smart Select",
     status: "full",
-    youtubeId: null,
+    youtubeId: "DdsSdlIWWq8",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Select ▸ Smart Select",
@@ -11093,7 +11089,7 @@ export const tools = [
     group: "vectoriq",
     name: "Statistics Summary",
     status: "full",
-    youtubeId: null,
+    youtubeId: "2yQMLg8s1ao",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Analyze ▸ Statistics Summary",
@@ -11258,7 +11254,7 @@ export const tools = [
     group: "vectoriq",
     name: "Value Splitter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "6Yu8y3IqMzk",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ Value Splitter",
@@ -11436,7 +11432,7 @@ export const tools = [
     group: "vectoriq",
     name: "Value Type Converter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "ihBOVzetbHc",
     interactive: true,
     toolType: "Custom dialog",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ VectorIQ ▸ Manage ▸ Value Type Converter",
@@ -11593,7 +11589,7 @@ export const tools = [
     group: "quicklabel",
     name: "Display Area",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IDWrka5hZNQ",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Display Area",
@@ -11657,7 +11653,7 @@ export const tools = [
     group: "quicklabel",
     name: "Display Length and Vertex",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IDWrka5hZNQ",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Display Length and Vertex",
@@ -11724,7 +11720,7 @@ export const tools = [
     group: "quicklabel",
     name: "Display Line Bearing and Direction",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IDWrka5hZNQ",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Display Line Bearing and Direction",
@@ -11790,7 +11786,7 @@ export const tools = [
     group: "quicklabel",
     name: "Display Point XY and ID",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IDWrka5hZNQ",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Display Point XY and ID",
@@ -12172,7 +12168,7 @@ export const tools = [
     group: "quicklabel",
     name: "Show Area",
     status: "full",
-    youtubeId: null,
+    youtubeId: "7KN7d4_2Jo8",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Show Area",
@@ -12288,7 +12284,7 @@ export const tools = [
     group: "quicklabel",
     name: "Show Length",
     status: "full",
-    youtubeId: null,
+    youtubeId: "7KN7d4_2Jo8",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Show Length",
@@ -12404,7 +12400,7 @@ export const tools = [
     group: "quicklabel",
     name: "Show Point ID",
     status: "full",
-    youtubeId: null,
+    youtubeId: "7KN7d4_2Jo8",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Management ▸ Quick Label ▸ Show Point ID",
@@ -12492,7 +12488,7 @@ export const tools = [
     group: "cadastral",
     name: "Bearing Distance Calc",
     status: "full",
-    youtubeId: null,
+    youtubeId: "22YpAu6Zs34",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Bearing Distance Calc",
@@ -12694,7 +12690,7 @@ export const tools = [
     group: "cadastral",
     name: "Boundary Conflict Check",
     status: "full",
-    youtubeId: null,
+    youtubeId: "PTWlpg3-gVc",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Boundary Conflict Check",
@@ -12873,7 +12869,7 @@ export const tools = [
     group: "cadastral",
     name: "Boundary Line Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "2tf2_x-oxwM",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Boundary Line Builder",
@@ -12959,7 +12955,7 @@ export const tools = [
     group: "cadastral",
     name: "Coordinate Listing",
     status: "full",
-    youtubeId: null,
+    youtubeId: "B1edAgtcMTk",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Coordinate Listing",
@@ -13148,7 +13144,7 @@ export const tools = [
     group: "cadastral",
     name: "Copy Parcel To GDB",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Fvzek2Pmc7o",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Copy Parcel To GDB",
@@ -13238,7 +13234,7 @@ export const tools = [
     group: "cadastral",
     name: "Corner Point Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Fgj5ZxFMn0I",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Corner Point Builder",
@@ -13351,7 +13347,7 @@ export const tools = [
     group: "cadastral",
     name: "Create LMAP Layer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "0ypAdFBVagY",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Create LMAP Layer",
@@ -13569,7 +13565,7 @@ export const tools = [
     group: "cadastral",
     name: "Direction Analyzer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "3tcgbRKbeVg",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Direction Analyzer",
@@ -13689,7 +13685,7 @@ export const tools = [
     group: "cadastral",
     name: "Duplicate Finder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-db0dA8OR2o",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Duplicate Finder",
@@ -13840,7 +13836,7 @@ export const tools = [
     group: "cadastral",
     name: "Feature Counter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "H-LoE_fsPA4",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Feature Counter",
@@ -13946,7 +13942,7 @@ export const tools = [
     group: "cadastral",
     name: "Field Formatter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "nafyixz-twY",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Field Formatter",
@@ -14061,7 +14057,7 @@ export const tools = [
     group: "cadastral",
     name: "Legal Description Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "pwU-3jS56b4",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Legal Description Builder",
@@ -14236,7 +14232,7 @@ export const tools = [
     group: "cadastral",
     name: "Min Width Check",
     status: "full",
-    youtubeId: null,
+    youtubeId: "g0cDg4yte_Q",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Min Width Check",
@@ -14391,7 +14387,7 @@ export const tools = [
     group: "cadastral",
     name: "Network Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "vZoPNqh7noE",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Network Builder",
@@ -14616,7 +14612,7 @@ export const tools = [
     group: "cadastral",
     name: "Overlap Check",
     status: "full",
-    youtubeId: null,
+    youtubeId: "BEUM5dZrFmc",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Topology ▸ Overlap Check",
@@ -14736,7 +14732,7 @@ export const tools = [
     group: "cadastral",
     name: "Parcel Adjacency",
     status: "full",
-    youtubeId: null,
+    youtubeId: "NXvLeQ8BjT4",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Parcel Adjacency",
@@ -14906,7 +14902,7 @@ export const tools = [
     group: "cadastral",
     name: "Parcel Cleaner",
     status: "full",
-    youtubeId: null,
+    youtubeId: "qlEYAO8iMZY",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Parcel Cleaner",
@@ -15099,7 +15095,7 @@ export const tools = [
     group: "cadastral",
     name: "Parcel Number Audit",
     status: "full",
-    youtubeId: null,
+    youtubeId: "0biVMAtbAdE",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Parcel Number Audit",
@@ -15580,7 +15576,7 @@ export const tools = [
     group: "cadastral",
     name: "Parcel Split Tool",
     status: "full",
-    youtubeId: null,
+    youtubeId: "VOkDlCkY_Fw",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Parcel Split Tool",
@@ -15860,7 +15856,7 @@ export const tools = [
     group: "cadastral",
     name: "Shape Quality Check",
     status: "full",
-    youtubeId: null,
+    youtubeId: "a5z9nM4vxMc",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Shape Quality Check",
@@ -16070,7 +16066,7 @@ export const tools = [
     group: "cadastral",
     name: "Triangulation Builder",
     status: "full",
-    youtubeId: null,
+    youtubeId: "uXWocG0BE4s",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Cadastral Tools ▸ Triangulation Builder",
@@ -16159,7 +16155,7 @@ export const tools = [
     group: "cadastral",
     name: "Using buffer method (Trim Parcel by Road)",
     status: "full",
-    youtubeId: null,
+    youtubeId: "DPYTuyedWYw",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Trim Parcels ▸ Using buffer method",
@@ -16402,7 +16398,7 @@ export const tools = [
     group: "cadastral",
     name: "Using parallel method (Trim Parcel by Road)",
     status: "full",
-    youtubeId: null,
+    youtubeId: "REZUxsQ1a1I",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Trim Parcels ▸ Using parallel method",
@@ -16726,7 +16722,7 @@ export const tools = [
     group: "geoprocessing",
     name: "Clip Multiple",
     status: "full",
-    youtubeId: null,
+    youtubeId: "-2rQtq0-Ph0",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Coverage Tools ▸ Clip Multiple",
@@ -16847,7 +16843,7 @@ export const tools = [
     group: "geoprocessing",
     name: "Indian to WGS84 UTM Converter",
     status: "full",
-    youtubeId: null,
+    youtubeId: "dvu9asct4so",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ CRS ▸ Indian to WGS84 UTM Converter",
@@ -16956,7 +16952,7 @@ export const tools = [
     group: "geoprocessing",
     name: "Multi Ring Buffer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "z33I-RIwZPk",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Coverage Tools ▸ Multi Ring Buffer",
@@ -17235,7 +17231,7 @@ export const tools = [
     group: "geoprocessing",
     name: "Percent Coverage",
     status: "full",
-    youtubeId: null,
+    youtubeId: "rZoS8llIu8U",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Coverage Tools ▸ Percent Coverage",
@@ -17561,7 +17557,7 @@ export const tools = [
     group: "spatialanalysis",
     name: "Direction Distance",
     status: "full",
-    youtubeId: null,
+    youtubeId: "4754DNk4SpI",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Direction Distance",
@@ -17803,7 +17799,7 @@ export const tools = [
     group: "spatialanalysis",
     name: "Elevation Profile From Point Path",
     status: "full",
-    youtubeId: null,
+    youtubeId: "OozezFI33a0",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Create Profile ▸ Elevation Profile From Point Path",
@@ -18198,7 +18194,7 @@ export const tools = [
     group: "spatialanalysis",
     name: "Elevation Profile from Line Path",
     status: "full",
-    youtubeId: null,
+    youtubeId: "sF-GCPtn05U",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Create Profile ▸ Elevation Profile from Line Path",
@@ -18593,7 +18589,7 @@ export const tools = [
     group: "spatialanalysis",
     name: "From Reference Point Direction Calculation",
     status: "full",
-    youtubeId: null,
+    youtubeId: "6rhZdhj5YMU",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ From Reference Point Direction Calculation",
@@ -18770,7 +18766,7 @@ export const tools = [
     group: "spatialanalysis",
     name: "Spot Height",
     status: "full",
-    youtubeId: null,
+    youtubeId: "EyoKc2oCVhc",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Spatial Analysis ▸ Spatial Analysis ▸ Spot Height",
@@ -18935,7 +18931,7 @@ export const tools = [
     group: "topologycheck",
     name: "Boundary Overlap Check",
     status: "full",
-    youtubeId: null,
+    youtubeId: "AteZojBrrSM",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Topology ▸ Boundary Overlap",
@@ -19050,7 +19046,7 @@ export const tools = [
     group: "topologycheck",
     name: "FC To Topology",
     status: "full",
-    youtubeId: null,
+    youtubeId: "kbx6L6uVv-o",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Topology ▸ FC To Topology",
@@ -19159,7 +19155,7 @@ export const tools = [
     group: "topologycheck",
     name: "Point On Boundary",
     status: "full",
-    youtubeId: null,
+    youtubeId: "Agtut6JpSxw",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Topology ▸ Point On Boundary",
@@ -19324,7 +19320,7 @@ export const tools = [
     group: "topologycheck",
     name: "Topology Check",
     status: "full",
-    youtubeId: null,
+    youtubeId: "9INgNIvl7oA",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Geoprocessing ▸ Topology ▸ Topology Check",
@@ -19417,7 +19413,7 @@ export const tools = [
     group: "mapping",
     name: "Parcel Division Form",
     status: "full",
-    youtubeId: null,
+    youtubeId: "d28ZdyukfO8",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Mapping ▸ Mapping ▸ Parcel Division",
@@ -19784,7 +19780,7 @@ export const tools = [
     group: "mapping",
     name: "Quick Landplot 1",
     status: "full",
-    youtubeId: null,
+    youtubeId: "xBtOqgxIBWI",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Mapping ▸ Mapping ▸ Quick Landplot ▸ Quick Landplot 1",
@@ -20060,7 +20056,7 @@ export const tools = [
     group: "mapping",
     name: "Quick Landplot 2",
     status: "full",
-    youtubeId: null,
+    youtubeId: "3SzyonkBjMc",
     interactive: false,
     toolType: "Geoprocessing tool",
     ribbonPath: "KGA Toolbox ▸ Mapping ▸ Mapping ▸ Quick Landplot ▸ Quick Landplot 2",
@@ -20429,7 +20425,7 @@ export const tools = [
     group: "basemap",
     name: "Add Basemap",
     status: "full",
-    youtubeId: null,
+    youtubeId: "QL1G5uvgsHI",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Data Creation ▸ Quick Template ▸ Add Basemap",
@@ -20801,7 +20797,7 @@ export const tools = [
     group: "basemap",
     name: "To Google Earth Pro",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IKEBSv2AnY0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Go-to ▸ Maps ▸ To Google Earth Pro",
@@ -20867,7 +20863,7 @@ export const tools = [
     group: "basemap",
     name: "To Google Earth Web",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IKEBSv2AnY0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Go-to ▸ Maps ▸ To Google Earth Web",
@@ -20928,7 +20924,7 @@ export const tools = [
     group: "basemap",
     name: "To Google Map",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IKEBSv2AnY0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Go-to ▸ Maps ▸ To Google Map",
@@ -20990,7 +20986,7 @@ export const tools = [
     group: "basemap",
     name: "To KGA-Geodigitizer",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IKEBSv2AnY0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Go-to ▸ Maps ▸ To KGA-Geodigitizer",
@@ -21085,7 +21081,7 @@ export const tools = [
     group: "basemap",
     name: "To Living Atlas",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IKEBSv2AnY0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Go-to ▸ Maps ▸ To Living Atlas",
@@ -21146,7 +21142,7 @@ export const tools = [
     group: "basemap",
     name: "To OpenStreetMap",
     status: "full",
-    youtubeId: null,
+    youtubeId: "IKEBSv2AnY0",
     interactive: true,
     toolType: "One-click command",
     ribbonPath: "KGA Toolbox ▸ Go-to ▸ Maps ▸ To OpenStreetMap",
@@ -21635,7 +21631,6 @@ export const FILE_SLUGS = {
   CreateLayerPackage: "create-layer-package",
   DetectOverlapAcrossLayer: "detect-overlap-across-layer",
   DetectOverlapGap: "detect-overlap-gap",
-  EditTable: "edit-table",
   EditInExcel: "edit-in-excel",
   ExportToCAD: "export-to-cad",
   FindDuplicate: "find-duplicate",

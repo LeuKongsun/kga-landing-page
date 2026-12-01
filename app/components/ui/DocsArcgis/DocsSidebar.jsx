@@ -5,6 +5,12 @@ import { useLanguage } from "../../LanguageProvider";
 import { t, UI } from "../../../docs/arcgis/_data/ui";
 import { groups, getToolsInGroup } from "../../../docs/arcgis/_data/arcgisDocs";
 
+// Tools shown as a collapsible submenu under a parent tool (parent slug -> child slugs).
+const SUBMENUS = {
+  "edit-in-excel": ["apply-excel-edits", "excel-editor-settings"],
+};
+const SUBMENU_CHILDREN = new Set(Object.values(SUBMENUS).flat());
+
 /**
  * Group / tool navigation, shared by the index and the detail pages.
  *
@@ -58,24 +64,49 @@ const DocsSidebar = ({ mode = "anchors", activeSlug = null, activeGroupId = null
                     </span>
                   </summary>
                   <ul className="mt-1 space-y-0.5 border-l border-brand-blue/10 pl-3 dark:border-white/10">
-                    {toolsInGroup.map((tool) => {
-                      const isActive = tool.slug === activeSlug;
-                      return (
-                        <li key={tool.slug}>
+                    {toolsInGroup
+                      .filter((tool) => !SUBMENU_CHILDREN.has(tool.slug))
+                      .map((tool) => {
+                        const linkClass = (isActive) =>
+                          `block rounded-lg px-2 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 ${
+                            isActive
+                              ? "bg-brand-orange/10 font-display font-700 text-brand-orange"
+                              : "text-brand-text/65 hover:bg-brand-blue/5 hover:text-brand-orange dark:text-gray-400 dark:hover:bg-white/5"
+                          }`;
+                        const renderLink = (t2) => (
                           <Link
-                            href={`/docs/arcgis/${tool.slug}`}
-                            aria-current={isActive ? "page" : undefined}
-                            className={`block rounded-lg px-2 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 ${
-                              isActive
-                                ? "bg-brand-orange/10 font-display font-700 text-brand-orange"
-                                : "text-brand-text/65 hover:bg-brand-blue/5 hover:text-brand-orange dark:text-gray-400 dark:hover:bg-white/5"
-                            }`}
+                            href={`/docs/arcgis/${t2.slug}`}
+                            aria-current={t2.slug === activeSlug ? "page" : undefined}
+                            className={linkClass(t2.slug === activeSlug)}
                           >
-                            <span lang="en">{tool.name}</span>
+                            <span lang="en">{t2.name}</span>
                           </Link>
-                        </li>
-                      );
-                    })}
+                        );
+                        const childSlugs = SUBMENUS[tool.slug];
+                        if (!childSlugs) {
+                          return <li key={tool.slug}>{renderLink(tool)}</li>;
+                        }
+                        const children = childSlugs
+                          .map((slug) => toolsInGroup.find((x) => x.slug === slug))
+                          .filter(Boolean);
+                        const open =
+                          tool.slug === activeSlug || children.some((c) => c.slug === activeSlug);
+                        return (
+                          <li key={tool.slug}>
+                            <details open={open}>
+                              <summary className="flex cursor-pointer list-none items-center justify-between gap-1">
+                                <span className="flex-1">{renderLink(tool)}</span>
+                                <span aria-hidden="true" className="px-2 text-xs text-brand-text/45 dark:text-gray-500">▾</span>
+                              </summary>
+                              <ul className="mt-0.5 space-y-0.5 border-l border-brand-blue/10 pl-3 ml-2 dark:border-white/10">
+                                {children.map((c) => (
+                                  <li key={c.slug}>{renderLink(c)}</li>
+                                ))}
+                              </ul>
+                            </details>
+                          </li>
+                        );
+                      })}
                   </ul>
                 </details>
               )}
