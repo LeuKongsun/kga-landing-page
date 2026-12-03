@@ -9,8 +9,6 @@ export const metadata = {
 
 export default function OurStudentPage() {
   return (
-    <div className="pt-24">
-      <Testimonials />
-    </div>
+    <Testimonials standalone />
   );
 }

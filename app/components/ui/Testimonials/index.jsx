@@ -1,6 +1,7 @@
 'use client'
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import SectionWrapper from "../../SectionWrapper";
 import sowathWilly from '../../../../public/students/sowath_willy.jpg'
 import sabOur from '../../../../public/students/sab_our.jpg'
@@ -9,9 +10,9 @@ import sreyJokjey from '../../../../public/students/srey_jokjey.jpg'
 import chhay from '../../../../public/students/chhay.jpeg'
 import veayo from '../../../../public/students/veayo.jpeg'
 import { m } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react"
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle, Quote } from "lucide-react"
 
-const Testimonials = () => {
+const Testimonials = ({ standalone = false }) => {
   const testimonials = [
     {
       avatar: chhay,
@@ -67,6 +68,113 @@ const Testimonials = () => {
   const showNext = () => {
     setActivePage((currentPage) => (currentPage === pageCount - 1 ? 0 : currentPage + 1));
   };
+  if (standalone) {
+    return (
+      <div id="testimonials">
+        <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-16 pt-28 md:pb-24 md:pt-36">
+          <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+          <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+          <div
+            className="absolute inset-0 opacity-[0.07]"
+            style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+          />
+          <div className="custom-screen relative text-center">
+            <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">
+                សិស្សរបស់យើង
+              </span>
+              <h1 className="mx-auto max-w-3xl font-display text-3xl font-900 leading-[1.5] text-white sm:text-4xl md:text-5xl md:leading-[1.45]">
+                <span className="text-brand-orange">មតិ</span>សិស្សរបស់យើង
+              </h1>
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
+                យើងតែងតែយកចិត្តទុកដាក់ទៅលើការបញ្ចេញមតិ និងការរិះគន់ស្ថាបនា ដើម្បីស្វែងរកភាពរីកចម្រើនទៅមុខ
+              </p>
+              <dl className="mx-auto mt-10 inline-flex divide-x divide-white/15 rounded-[15px] border border-white/15 bg-white/10 px-2 py-4 backdrop-blur-md">
+                <div className="px-6 sm:px-10">
+                  <dd className="font-display text-2xl font-900 text-brand-orange md:text-3xl">{testimonials.length}</dd>
+                  <dt className="mt-1 text-xs text-white/70 md:text-sm">មតិសិស្ស</dt>
+                </div>
+                <div className="px-6 sm:px-10">
+                  <dd className="font-display text-2xl font-900 text-brand-orange md:text-3xl">ArcGIS · QGIS</dd>
+                  <dt className="mt-1 text-xs text-white/70 md:text-sm">កម្មវិធីដែលបានរៀន</dt>
+                </div>
+              </dl>
+            </m.div>
+          </div>
+        </section>
+
+        <section className="py-16 md:py-24">
+          <div className="custom-screen">
+            <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {testimonials.map((item, idx) => (
+                <m.li
+                  key={item.name}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.5, delay: (idx % 3) * 0.08 }}
+                  className="group relative flex flex-col overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white p-6 pt-7 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-2xl dark:border-white/10 dark:bg-white/5"
+                >
+                  <div className="absolute left-0 top-0 h-1.5 w-full bg-brand-orange" />
+                  <Quote className="absolute right-6 top-8 h-8 w-8 text-brand-orange/20" aria-hidden="true" />
+                  <figure className="relative z-10 flex flex-1 flex-col">
+                    <div className="mb-5 flex items-center gap-x-4">
+                      <Image
+                        src={item.avatar}
+                        className="h-14 w-14 rounded-full border-2 border-brand-orange/40 object-cover"
+                        alt={item.name}
+                      />
+                      <div>
+                        <span className="block font-display text-lg font-800 text-brand-text dark:text-white">{item.name}</span>
+                        <span className="mt-0.5 block text-xs font-display font-700 text-brand-orange">{item.title}</span>
+                      </div>
+                    </div>
+                    <blockquote>
+                      <p className="text-sm italic leading-[1.9] text-brand-text/70 dark:text-gray-300">&quot;{item.quote}&quot;</p>
+                    </blockquote>
+                  </figure>
+                </m.li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="pb-16 md:pb-24">
+          <div className="custom-screen">
+            <div className="relative overflow-hidden rounded-[15px] bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue p-6 sm:p-10 md:p-14">
+              <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-orange/25 blur-3xl" />
+              <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-400/10 blur-3xl" />
+              <div className="relative text-center">
+                <h2 className="mx-auto max-w-3xl font-display text-2xl font-900 leading-[1.5] text-white sm:text-3xl md:text-4xl md:leading-[1.45]">
+                  ចង់ក្លាយជាសិស្សបន្ទាប់របស់យើងទេ?
+                </h2>
+                <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+                  ចូលរួមវគ្គសិក្សា GIS របស់យើង ហើយចាប់ផ្តើមជំនាញថ្មីរបស់អ្នកថ្ងៃនេះ។
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-4">
+                  <Link
+                    href="/courses"
+                    className="group inline-flex items-center justify-center gap-3 rounded-sm bg-brand-orange px-9 py-4 font-display text-base font-800 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-orange-hover"
+                  >
+                    មើលវគ្គសិក្សា
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center justify-center gap-3 rounded-sm border border-white/30 bg-white/10 px-9 py-4 font-display text-base font-800 text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/20"
+                  >
+                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    ទាក់ទងយើងខ្ញុំ
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <SectionWrapper id="testimonials">
       <div className="max-w-screen-xl mx-auto px-4 md:px-8 relative pb-4">
