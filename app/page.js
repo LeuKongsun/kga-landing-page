@@ -1,6 +1,7 @@
 import dynamic from "next/dynamic";
 import Hero from "./components/ui/Hero";
 
+const IntroVideo = dynamic(() => import("./components/ui/IntroVideo"), { ssr: true });
 const Courses = dynamic(() => import("./components/ui/Courses"), { ssr: true });
 const CTA = dynamic(() => import("./components/ui/CTA"), { ssr: true });
 const Testimonials = dynamic(() => import("./components/ui/Testimonials"), { ssr: true });
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <IntroVideo />
       <div className="py-4">
         <Courses />
       </div>
