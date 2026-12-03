@@ -8,9 +8,5 @@ export const metadata = {
 };
 
 export default function ContactPage() {
-  return (
-    <div className="pt-24">
-      <Contact />
-    </div>
-  );
+  return <Contact standalone />;
 }
