@@ -71,7 +71,7 @@ const BlogPreview = () => {
                 transition={{ duration: 0.4, delay: idx * 0.1 }}
                 viewport={{ once: true }}
                 data-language-switch
-                              className="tool-card bg-white dark:bg-white/5 rounded-2xl border border-brand-blue/8 dark:border-white/8 overflow-hidden group flex flex-col"
+                              className="rounded-[15px] border border-brand-blue/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-2xl dark:border-white/10 dark:bg-white/5 overflow-hidden group flex flex-col"
               >
                 <Link href={`/blog/${post.slug}`} className="block">
                   <div className="relative aspect-[16/10] overflow-hidden bg-brand-blue/5 dark:bg-white/5">

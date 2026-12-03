@@ -12,7 +12,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   // Ad landing pages open with a dark hero, so keep the navbar solid there.
   const pathname = usePathname();
-  const solidNav = pathname?.startsWith("/course-announcement") || pathname === "/program" || pathname === "/about" || pathname === "/contact" || pathname === "/courses" || pathname === "/blog" || pathname === "/project";
+  const solidNav = pathname === "/" || pathname?.startsWith("/course-announcement") || pathname === "/program" || pathname === "/about" || pathname === "/contact" || pathname === "/courses" || pathname === "/blog" || pathname === "/project";
 
   useEffect(() => {
     const handleScroll = () => {

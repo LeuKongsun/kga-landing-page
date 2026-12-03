@@ -94,7 +94,7 @@ const Testimonials = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="glass-card bg-white dark:bg-white/5 rounded-2xl border border-brand-blue/8 dark:border-white/8 p-6 relative overflow-hidden group"
+                  className="rounded-[15px] border border-brand-blue/10 bg-white shadow-lg transition-all duration-300 hover:border-brand-orange/40 hover:shadow-2xl dark:border-white/10 dark:bg-white/5 p-6 relative overflow-hidden group"
                 >
                   <Quote className="absolute top-6 right-6 w-8 h-8 text-brand-blue/10 dark:text-white/5" />
                   <figure className="relative z-10">

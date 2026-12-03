@@ -1,6 +1,5 @@
 import dynamic from "next/dynamic";
 import Hero from "./components/ui/Hero";
-import GradientWrapper from "./components/GradientWrapper";
 
 const Courses = dynamic(() => import("./components/ui/Courses"), { ssr: true });
 const CTA = dynamic(() => import("./components/ui/CTA"), { ssr: true });
@@ -15,17 +14,21 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <GradientWrapper>
+      <div className="py-4">
         <Courses />
-        <CTA />
-      </GradientWrapper>
-      <Products />
+      </div>
+      <CTA />
+      <div className="bg-brand-blue/[0.04] py-4 dark:bg-white/[0.02]">
+        <Products />
+      </div>
       <ProjectPreview />
-      <BlogPreview />
+      <div className="bg-brand-blue/[0.04] py-4 dark:bg-white/[0.02]">
+        <BlogPreview />
+      </div>
       <OpenKGAPreview />
-      <GradientWrapper>
+      <div className="bg-brand-blue/[0.04] py-4 dark:bg-white/[0.02]">
         <Testimonials />
-      </GradientWrapper>
+      </div>
       <Contact />
     </>
   );

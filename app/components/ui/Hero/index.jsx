@@ -37,11 +37,13 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative w-full pt-32 pb-20 overflow-hidden hero-gradient grid-bg">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 hidden lg:block">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-blue/20 blur-[80px] md:blur-[120px] md:animate-pulse"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-brand-orange/10 blur-[80px] md:blur-[120px] md:animate-pulse" style={{ animationDelay: '2s' }}></div>
-      </div>
+    <section className="relative w-full overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pt-32 pb-20 md:pt-40 md:pb-28">
+      <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+      <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+      />
 
       <div className="custom-screen relative z-10 grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
         <m.div
@@ -50,26 +52,27 @@ const Hero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className={isMobile ? "text-center" : ""}
         >
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-800 leading-[1.8] md:leading-[2] mb-8 text-brand-text dark:text-white">
-            <span className="hero-heading-white block">សិក្សាលម្អិតទៅលើ</span>
-            <span className="text-brand-orange italic block py-4">ជំនាញគ្រប់គ្រងទិន្នន័យ</span>
-            <span className="hero-heading-white block">ភូមិសាស្រ្ត និងផែនទី</span>
+          <span className="mb-5 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">Khmer GRS Academy</span>
+          <h1 className="mb-8 font-display text-3xl font-900 leading-[1.6] text-white md:text-5xl md:leading-[1.6] lg:text-6xl lg:leading-[1.6]">
+            <span className="block">សិក្សាលម្អិតទៅលើ</span>
+            <span className="block text-brand-orange">ជំនាញគ្រប់គ្រងទិន្នន័យ</span>
+            <span className="block">ភូមិសាស្រ្ត និងផែនទី</span>
           </h1>
-          <p className="text-lg md:text-xl text-brand-text/60 dark:text-white/60 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed font-body text-center lg:text-left">
+          <p className="text-lg md:text-xl text-white/75 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed font-body text-center lg:text-left">
             យើងផ្តល់ឲ្យនូវការបង្រៀនដែលយកចិត្តទុកដាក់ ប្រកបដោយគុណភាព និងទំនួលខុសត្រូវ។
             ការពេញចិត្តរបស់អ្នក គឺជាតម្លៃរបស់យើងខ្ញុំ។
           </p>
           <div className="flex flex-wrap justify-center lg:justify-start gap-5">
             <NavLink
               href="https://t.me/khmergrsacademy"
-              className="flex items-center gap-2 rounded-xl px-7 py-3.5 bg-brand-orange text-white hover:bg-brand-orange-hover transition-all hover:scale-105 active:scale-95 font-display font-700 orange-glow group"
+              className="group flex items-center gap-2 rounded-sm bg-brand-orange px-8 py-3.5 font-display font-700 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover"
             >
               ចុះឈ្មោះឥលូវនេះ
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </NavLink>
             <NavLink
               href="/courses"
-              className="flex items-center gap-2 rounded-xl px-7 py-3.5 bg-white/70 dark:bg-white/10 border-2 border-brand-orange/25 text-brand-orange font-display font-700 hover:bg-brand-orange/10 transition-all hover:scale-105 active:scale-95 group"
+              className="group flex items-center gap-2 rounded-sm px-8 py-3.5 font-display font-700 text-white ring-2 ring-white/30 transition-all hover:bg-white/10 hover:ring-white/60"
             >
               Explore Course
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -81,7 +84,7 @@ const Hero = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
-          className="relative w-full h-[300px] md:h-[400px] rounded-3xl overflow-hidden shadow-2xl border border-brand-blue/10 dark:border-white/10 bg-white/50 dark:bg-white/5 backdrop-blur-sm lg:backdrop-blur-sm"
+          className="relative h-[300px] w-full overflow-hidden rounded-[15px] border border-white/15 bg-white/[0.07] shadow-2xl backdrop-blur-sm md:h-[400px]"
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-brand-blue/5 to-brand-orange/5 blur-3xl opacity-50"></div>
           <HorizontalSlidingShowcase onImgClick={handleImgClick} isMobile={isMobile} />
@@ -122,8 +125,6 @@ const Hero = () => {
         </ModalContent>
       </Modal>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-brand-light dark:from-[#0B1929] to-transparent pointer-events-none"></div>
     </section>
   );
 };

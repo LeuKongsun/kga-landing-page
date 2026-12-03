@@ -76,7 +76,7 @@ const ProjectPreview = () => {
               <Link
                 href={`/project/${project.slug}`}
                 aria-label={`${isEnglish ? "View details for" : "មើលព័ត៌មានលម្អិតអំពី"} ${project.title}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-blue/10 bg-white shadow-sm transition-all hover:-translate-y-1 hover:border-brand-orange/30 hover:shadow-lg hover:shadow-brand-blue/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 dark:border-white/10 dark:bg-white/5 dark:hover:border-brand-orange/40 dark:hover:shadow-black/20"
+                className="group flex h-full flex-col overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/30 hover:shadow-lg hover:shadow-brand-blue/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 dark:border-white/10 dark:bg-white/5 dark:hover:border-brand-orange/40 dark:hover:shadow-black/20"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-brand-blue/5 dark:bg-white/5">
                   <ProjectCover
