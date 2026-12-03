@@ -62,41 +62,43 @@ const ToolDetail = ({ slug }) => {
 
   return (
     // See DocsIndex: data-language-switch keeps the global DOM walker off this tree.
-    <main className="pt-24 md:pt-32" data-language-switch>
-      <SectionWrapper>
-        <div className="custom-screen">
-          <DocsBreadcrumb group={group} parent={parent} tool={tool} />
+    <main data-language-switch>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-12 pt-28 md:pb-16 md:pt-36">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative">
+          <DocsBreadcrumb group={group} parent={parent} tool={tool} onDark />
 
-          <div className="grid gap-10 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_220px]">
-            <DocsSidebar mode="links" activeSlug={tool.slug} activeGroupId={tool.group} />
-
-            <article className="min-w-0">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
+              <div className="mb-4 flex flex-wrap items-center gap-2">
                 {group && (
                   <Link
                     href={`/docs/qgis#group-${group.id}`}
-                    className="rounded-sm border border-brand-blue/20 bg-brand-blue/5 px-3 py-1 text-xs font-display font-600 text-brand-blue transition-colors hover:border-brand-orange/40 hover:text-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/10 dark:bg-white/5 dark:text-blue-300"
+                    className="rounded-[5px] border border-brand-orange/30 bg-brand-orange/15 px-3 py-1 text-xs font-display font-700 text-brand-orange transition-colors hover:bg-brand-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60"
                   >
                     <span lang="en">{group.name}</span>
                   </Link>
                 )}
-                <span className="inline-flex items-center gap-1.5 rounded-sm border border-brand-blue/10 bg-brand-blue/[0.04] px-3 py-1 text-xs font-display font-600 text-brand-text/65 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
+                <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-white/20 bg-white/10 px-3 py-1 text-xs font-display font-700 text-white">
                   <TypeIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   {t(tool.interactive ? UI.interactiveBadge : UI.batchBadge, language)}
                 </span>
                 {tool.status !== "full" && (
-                  <span className="rounded-full bg-brand-blue/5 px-2.5 py-1 text-[11px] text-brand-text/55 dark:bg-white/5 dark:text-gray-400">
+                  <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-white/70">
                     {t(UI.summaryOnly, language)}
                   </span>
                 )}
               </div>
 
-              <h1 className="text-3xl font-display font-900 leading-tight text-brand-text dark:text-white md:text-4xl">
+              <h1 className="max-w-4xl text-3xl font-display font-900 leading-tight text-white md:text-5xl">
                 <span lang="en">{tool.name}</span>
               </h1>
 
               {parent && (
-                <p className="mt-2 text-sm text-brand-text/55 dark:text-gray-400">
+                <p className="mt-2 text-sm text-white/60">
                   <Link
                     href={`/docs/qgis/${parent.slug}`}
                     className="font-display font-600 text-brand-orange transition-colors hover:text-brand-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60"
@@ -107,12 +109,24 @@ const ToolDetail = ({ slug }) => {
                 </p>
               )}
 
-              <p className="mt-4 text-base leading-relaxed text-brand-text/75 dark:text-gray-300 md:text-lg">
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
                 {t(tool.summary, language)}
               </p>
 
+        </div>
+      </section>
+
+      <SectionWrapper className="!pt-10">
+        <div className="custom-screen">
+
+
+          <div className="grid gap-10 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_220px]">
+            <DocsSidebar mode="links" activeSlug={tool.slug} activeGroupId={tool.group} />
+
+            <article className="min-w-0">
+
               {(tool.processingPath || tool.algorithmId) && (
-                <dl className="mt-6 grid gap-4 rounded-2xl border border-brand-blue/8 bg-brand-blue/[0.03] p-4 dark:border-white/8 dark:bg-white/5 sm:grid-cols-2">
+                <dl className="mt-6 grid gap-4 rounded-[15px] border border-brand-blue/8 bg-brand-blue/[0.03] p-4 dark:border-white/8 dark:bg-white/5 sm:grid-cols-2">
                   {tool.processingPath && (
                     <div className="sm:col-span-2">
                       <dt className="mb-1.5 flex items-center gap-1.5 text-xs font-display font-700 uppercase tracking-wide text-brand-text/55 dark:text-gray-400">
@@ -217,7 +231,7 @@ const ToolDetail = ({ slug }) => {
                             <li key={child.slug}>
                               <Link
                                 href={`/docs/qgis/${child.slug}`}
-                                className="tool-card group flex h-full flex-col rounded-2xl border border-brand-blue/8 bg-white p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 dark:bg-white/5"
+                                className="tool-card group flex h-full flex-col rounded-[15px] border border-brand-blue/10 shadow-md hover:shadow-xl bg-white p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 dark:bg-white/5"
                               >
                                 <h4 className="mb-1 font-display font-700 leading-snug text-brand-text transition-colors group-hover:text-brand-orange dark:text-white">
                                   <span lang="en">{child.name}</span>
@@ -277,7 +291,7 @@ const ToolDetail = ({ slug }) => {
               )}
 
               {tool.status !== "full" && (
-                <div className="mt-10 flex gap-3 rounded-2xl border border-brand-blue/20 bg-brand-blue/[0.06] p-4 dark:border-blue-300/25 dark:bg-blue-300/10">
+                <div className="mt-10 flex gap-3 rounded-[15px] border border-brand-blue/20 bg-brand-blue/[0.06] p-4 dark:border-blue-300/25 dark:bg-blue-300/10">
                   <Info
                     className="mt-0.5 h-5 w-5 flex-shrink-0 text-brand-blue dark:text-blue-300"
                     aria-hidden="true"
@@ -295,7 +309,7 @@ const ToolDetail = ({ slug }) => {
                 {prev ? (
                   <Link
                     href={`/docs/qgis/${prev.slug}`}
-                    className="group rounded-2xl border border-brand-blue/8 p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
+                    className="group rounded-[15px] border border-brand-blue/8 p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
                   >
                     <span className="flex items-center gap-1.5 text-xs text-brand-text/55 dark:text-gray-400">
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -312,7 +326,7 @@ const ToolDetail = ({ slug }) => {
                 {next && (
                   <Link
                     href={`/docs/qgis/${next.slug}`}
-                    className="group rounded-2xl border border-brand-blue/8 p-4 text-right transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 sm:col-start-2"
+                    className="group rounded-[15px] border border-brand-blue/8 p-4 text-right transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 sm:col-start-2"
                   >
                     <span className="flex items-center justify-end gap-1.5 text-xs text-brand-text/55 dark:text-gray-400">
                       {t(UI.next, language)}

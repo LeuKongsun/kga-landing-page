@@ -13,12 +13,12 @@ const crumbLink =
  * add-in's product page uses to get here — /kga-toolbox links to /docs/arcgis
  * in two places, so the product page is a real step in the journey.
  */
-const DocsBreadcrumb = ({ group, tool }) => {
+const DocsBreadcrumb = ({ group, tool, onDark = false }) => {
   const { language } = useLanguage();
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-brand-text/60 dark:text-gray-400">
+      <ol className={`flex flex-wrap items-center gap-1 text-sm ${onDark ? "text-white/70" : "text-brand-text/60 dark:text-gray-400"}`}>
         <li>
           <Link href="/program" className={crumbLink}>
             {t({ km: "កម្មវិធី", en: "Programs" }, language)}
@@ -38,7 +38,7 @@ const DocsBreadcrumb = ({ group, tool }) => {
             </Link>
           </li>
         ) : (
-          <li aria-current="page" className="px-1 font-display font-600 text-brand-text dark:text-white">
+          <li aria-current="page" className={`px-1 font-display font-600 ${onDark ? "text-white" : "text-brand-text dark:text-white"}`}>
             {t(UI.docsShort, language)}
           </li>
         )}
@@ -55,7 +55,7 @@ const DocsBreadcrumb = ({ group, tool }) => {
         {tool && (
           <>
             <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
-            <li aria-current="page" className="px-1 font-display font-600 text-brand-text dark:text-white">
+            <li aria-current="page" className={`px-1 font-display font-600 ${onDark ? "text-white" : "text-brand-text dark:text-white"}`}>
               <span lang="en">{tool.name}</span>
             </li>
           </>

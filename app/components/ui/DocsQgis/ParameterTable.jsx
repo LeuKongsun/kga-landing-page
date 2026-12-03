@@ -62,7 +62,7 @@ const ParameterTable = ({ sections = [], toolName = "" }) => {
                   role="region"
                   aria-labelledby={captionId}
                   tabIndex={0}
-                  className="overflow-x-auto rounded-2xl border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
+                  className="overflow-x-auto rounded-[15px] border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
                 >
                   <table className={`w-full text-left text-sm ${showType || showDefault ? "min-w-[680px]" : "min-w-[420px]"}`}>
                     <caption id={captionId} className="sr-only">
@@ -154,7 +154,7 @@ export const OutputTable = ({ rows = [], toolName = "" }) => {
         role="region"
         aria-labelledby="outputs-declared-caption"
         tabIndex={0}
-        className="overflow-x-auto rounded-2xl border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
+        className="overflow-x-auto rounded-[15px] border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
       >
         <table className="w-full min-w-[560px] text-left text-sm">
           <caption id="outputs-declared-caption" className="sr-only">

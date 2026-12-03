@@ -18,7 +18,7 @@ const InstallCard = ({ compact = false }) => {
   return (
     <section
       aria-labelledby="install-heading"
-      className="rounded-2xl border border-brand-blue/8 bg-white p-6 dark:border-white/8 dark:bg-white/5"
+      className="rounded-[15px] border border-brand-blue/8 bg-white p-6 dark:border-white/8 dark:bg-white/5"
     >
       <h2
         id="install-heading"

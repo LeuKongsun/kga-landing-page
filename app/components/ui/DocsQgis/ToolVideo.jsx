@@ -26,7 +26,7 @@ const ToolVideo = ({ youtubeId, title }) => {
       >
         {heading}
       </h2>
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-brand-blue/8 bg-brand-blue/5 dark:border-white/8 dark:bg-white/5">
+      <div className="relative aspect-video overflow-hidden rounded-[15px] border border-brand-blue/8 bg-brand-blue/5 dark:border-white/8 dark:bg-white/5">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`}
           title={title ? `${title} — ${t(UI.demoVideo, "en")}` : t(UI.demoVideo, "en")}

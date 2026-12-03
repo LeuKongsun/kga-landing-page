@@ -43,7 +43,7 @@ const ReleaseFacts = ({ release }) => {
   ];
 
   return (
-    <dl className="mt-6 grid gap-3 rounded-2xl border border-brand-blue/8 bg-brand-blue/[0.03] p-4 dark:border-white/8 dark:bg-white/5 sm:grid-cols-2 lg:grid-cols-4">
+    <dl className="mt-6 grid gap-3 rounded-[15px] border border-brand-blue/8 bg-brand-blue/[0.03] p-4 dark:border-white/8 dark:bg-white/5 sm:grid-cols-2 lg:grid-cols-4">
       {items.map(({ Icon, label, value }) => (
         <div key={label}>
           <dt className="mb-1 flex items-center gap-1.5 text-xs font-display font-700 uppercase tracking-wide text-brand-text/55 dark:text-gray-400">
@@ -89,10 +89,17 @@ const ReleaseNotes = () => {
 
   return (
     // data-language-switch keeps the global DOM walker off text React renders.
-    <main className="pt-24 md:pt-32" data-language-switch>
-      <SectionWrapper>
-        <div className="custom-screen">
+    <main data-language-switch>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-12 pt-28 md:pb-16 md:pt-36">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative">
           <DocsBreadcrumb
+            onDark
             tool={{ name: t(UI.releaseNotes, language), slug: "release-notes" }}
           />
 
@@ -100,15 +107,20 @@ const ReleaseNotes = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-10 max-w-3xl"
+            className="max-w-3xl"
           >
-            <h1 className="text-3xl font-display font-900 leading-tight text-brand-text dark:text-white md:text-5xl">
+            <h1 className="text-3xl font-display font-900 leading-tight text-white md:text-5xl">
               {t(UI.releaseNotes, language)}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-brand-text/70 dark:text-gray-300 md:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-white/75 md:text-lg">
               {t(UI.releaseNotesLead, language)}
             </p>
           </m.header>
+        </div>
+      </section>
+
+      <SectionWrapper className="!pt-10">
+        <div className="custom-screen">
 
           <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
             {/* Version rail */}
@@ -133,7 +145,7 @@ const ReleaseNotes = () => {
                         type="button"
                         onClick={() => select(item.version)}
                         aria-current={isActive ? "true" : undefined}
-                        className={`w-full rounded-2xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 ${
+                        className={`w-full rounded-[15px] border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 ${
                           isActive
                             ? "border-brand-orange/50 bg-brand-orange/10"
                             : "border-brand-blue/8 bg-white hover:border-brand-orange/30 dark:border-white/8 dark:bg-white/5"
@@ -215,7 +227,7 @@ const ReleaseNotes = () => {
                     height={release.image.height}
                     sizes="(min-width: 1024px) 70vw, 100vw"
                     priority
-                    className="h-auto w-full rounded-2xl border border-brand-blue/8 bg-brand-light dark:border-white/8 dark:bg-white/5"
+                    className="h-auto w-full rounded-[15px] border border-brand-blue/8 bg-brand-light dark:border-white/8 dark:bg-white/5"
                   />
                 </figure>
               )}

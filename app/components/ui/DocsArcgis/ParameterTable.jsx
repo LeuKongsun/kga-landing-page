@@ -70,7 +70,7 @@ const ParameterTable = ({ sections = [], toolName = "" }) => {
                   role="region"
                   aria-labelledby={captionId}
                   tabIndex={0}
-                  className="overflow-x-auto rounded-2xl border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
+                  className="overflow-x-auto rounded-[15px] border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
                 >
                   <table
                     className={`w-full text-left text-sm ${

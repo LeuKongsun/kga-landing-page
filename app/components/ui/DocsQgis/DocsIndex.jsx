@@ -55,18 +55,18 @@ const Stat = ({ value, label, href = null }) => {
   const body = (
     <>
       <p className="text-2xl font-display font-900 text-brand-orange">{value}</p>
-      <p className="mt-0.5 text-xs text-brand-text/60 dark:text-gray-400">{label}</p>
+      <p className="mt-0.5 text-xs text-white/70">{label}</p>
     </>
   );
   const shell =
-    "rounded-2xl border border-brand-blue/8 bg-white px-4 py-3 text-center dark:border-white/8 dark:bg-white/5";
+    "rounded-[15px] border border-white/15 bg-white/10 px-4 py-3 text-center backdrop-blur-md";
 
   // The version tile doubles as the way into the release notes.
   if (href) {
     return (
       <Link
         href={href}
-        className={`${shell} block transition-colors hover:border-brand-orange/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60`}
+        className={`${shell} block transition-colors hover:border-brand-orange/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60`}
       >
         {body}
       </Link>
@@ -81,33 +81,39 @@ const DocsIndex = () => {
   return (
     // data-language-switch is functional, not cosmetic: it stops the global
     // LanguageProvider DOM walker from rewriting text React owns on this page.
-    <main className="pt-24 md:pt-32" data-language-switch>
-      <SectionWrapper>
-        <div className="custom-screen">
-          <DocsBreadcrumb />
+    <main data-language-switch>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-12 pt-28 md:pb-16 md:pt-36">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative">
+          <DocsBreadcrumb onDark />
 
           <m.header
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12"
+            className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12"
           >
             <div className="min-w-0">
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="rounded-sm border border-brand-orange/30 bg-brand-orange/15 px-3 py-1 text-xs font-display font-600 text-brand-orange">
+                <span className="rounded-[5px] border border-brand-orange/30 bg-brand-orange/15 px-3 py-1 text-xs font-display font-700 text-brand-orange">
                   {t({ km: "កម្មវិធីជំនួយ QGIS", en: "QGIS Plugin" }, language)}
                 </span>
-                <span className="rounded-sm border border-emerald-500/30 bg-emerald-500/15 px-3 py-1 text-xs font-display font-600 text-emerald-700 dark:text-emerald-300">
+                <span className="rounded-[5px] border border-emerald-400/30 bg-emerald-400/15 px-3 py-1 text-xs font-display font-700 text-emerald-300">
                   {t(PLUGIN.price, language)}
                 </span>
               </div>
 
-              <h1 className="text-3xl font-display font-900 leading-tight text-brand-text dark:text-white md:text-5xl">
+              <h1 className="text-3xl font-display font-900 leading-tight text-white md:text-5xl">
                 KGA <span className="text-brand-orange">Toolbox</span>{" "}
-                <span className="font-700 text-brand-text/55 dark:text-gray-400">for QGIS</span>
+                <span className="font-700 text-white/60">for QGIS</span>
               </h1>
 
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-text/70 dark:text-gray-300 md:text-lg">
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
                 {t(PLUGIN.tagline, language)}
               </p>
 
@@ -126,7 +132,7 @@ const DocsIndex = () => {
             {/* The source file is 2560x1600, so the frame is 16/10 and nothing
                 gets cropped. `priority` because it is the LCP element on wide
                 screens, where it sits beside the h1 rather than below it. */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-brand-blue/8 bg-brand-light shadow-sm dark:border-white/8 dark:bg-white/5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[15px] border border-white/20 bg-brand-light shadow-2xl dark:bg-white/5">
               <Image
                 src="/images/kga-toolbox-cover.png"
                 alt={t(
@@ -143,6 +149,11 @@ const DocsIndex = () => {
               />
             </div>
           </m.header>
+        </div>
+      </section>
+
+      <SectionWrapper className="!pt-10">
+        <div className="custom-screen">
 
           <ToolVideo youtubeId={PLUGIN.youtubeId} title={PLUGIN.name} />
 
@@ -173,7 +184,7 @@ const DocsIndex = () => {
                   {PLUGIN.features.map((feature, index) => (
                     <li
                       key={index}
-                      className="rounded-2xl border border-brand-blue/8 bg-white p-5 dark:border-white/8 dark:bg-white/5"
+                      className="rounded-[15px] border border-brand-blue/8 bg-white p-5 dark:border-white/8 dark:bg-white/5"
                     >
                       <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-brand-orange/25 bg-brand-orange/10 text-brand-orange">
                         <Icon name={feature.icon} className="h-5 w-5" />
@@ -246,7 +257,7 @@ const DocsIndex = () => {
                         <li key={tool.slug}>
                           <Link
                             href={`/docs/qgis/${tool.slug}`}
-                            className="tool-card group flex h-full flex-col rounded-2xl border border-brand-blue/8 bg-white p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 dark:bg-white/5"
+                            className="tool-card group flex h-full flex-col rounded-[15px] border border-brand-blue/10 shadow-md hover:shadow-xl bg-white p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 dark:bg-white/5"
                           >
                             <div className="mb-1.5 flex items-start justify-between gap-2">
                               <h4 className="font-display font-700 leading-snug text-brand-text transition-colors group-hover:text-brand-orange dark:text-white">

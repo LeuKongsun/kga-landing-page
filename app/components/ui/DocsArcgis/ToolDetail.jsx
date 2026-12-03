@@ -76,46 +76,60 @@ const ToolDetail = ({ slug }) => {
 
   return (
     // See DocsIndex: data-language-switch keeps the global DOM walker off this tree.
-    <main className="pt-24 md:pt-32" data-language-switch>
-      <SectionWrapper>
-        <div className="custom-screen">
-          <DocsBreadcrumb group={group} tool={tool} />
+    <main data-language-switch>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-12 pt-28 md:pb-16 md:pt-36">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative">
+          <DocsBreadcrumb group={group} tool={tool} onDark />
 
-          <div className="grid gap-10 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_220px]">
-            <DocsSidebar mode="links" activeSlug={tool.slug} activeGroupId={tool.group} />
-
-            <article className="min-w-0">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
+              <div className="mb-4 flex flex-wrap items-center gap-2">
                 {group && (
                   <Link
                     href={`/docs/arcgis#group-${group.id}`}
-                    className="rounded-sm border border-brand-blue/20 bg-brand-blue/5 px-3 py-1 text-xs font-display font-600 text-brand-blue transition-colors hover:border-brand-orange/40 hover:text-brand-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/10 dark:bg-white/5 dark:text-blue-300"
+                    className="rounded-[5px] border border-brand-orange/30 bg-brand-orange/15 px-3 py-1 text-xs font-display font-700 text-brand-orange transition-colors hover:bg-brand-orange hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60"
                   >
                     <span lang="en">{group.name}</span>
                   </Link>
                 )}
-                <span className="inline-flex items-center gap-1.5 rounded-sm border border-brand-blue/10 bg-brand-blue/[0.04] px-3 py-1 text-xs font-display font-600 text-brand-text/65 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
+                <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-white/20 bg-white/10 px-3 py-1 text-xs font-display font-700 text-white">
                   <TypeIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   {t(type.label, language)}
                 </span>
                 {tool.status === "planned" && (
-                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-display font-600 text-amber-700 dark:text-amber-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-amber-400/30 bg-amber-400/15 px-3 py-1 text-xs font-display font-700 text-amber-300">
                     <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                     {t(UI.plannedBadge, language)}
                   </span>
                 )}
               </div>
 
-              <h1 className="text-3xl font-display font-900 leading-tight text-brand-text dark:text-white md:text-4xl">
+              <h1 className="max-w-4xl text-3xl font-display font-900 leading-tight text-white md:text-5xl">
                 <span lang="en">{tool.name}</span>
               </h1>
 
-              <p className="mt-4 text-base leading-relaxed text-brand-text/75 dark:text-gray-300 md:text-lg">
+              <p className="mt-4 max-w-3xl text-base leading-relaxed text-white/75 md:text-lg">
                 {t(tool.summary, language)}
               </p>
 
+        </div>
+      </section>
+
+      <SectionWrapper className="!pt-10">
+        <div className="custom-screen">
+
+
+          <div className="grid gap-10 lg:grid-cols-[240px_1fr] xl:grid-cols-[240px_1fr_220px]">
+            <DocsSidebar mode="links" activeSlug={tool.slug} activeGroupId={tool.group} />
+
+            <article className="min-w-0">
+
               {tool.status === "planned" && (
-                <div className="mt-6 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 dark:border-amber-400/30 dark:bg-amber-400/10">
+                <div className="mt-6 flex gap-3 rounded-[15px] border border-amber-500/30 bg-amber-500/10 p-4 dark:border-amber-400/30 dark:bg-amber-400/10">
                   <AlertTriangle
                     className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600 dark:text-amber-300"
                     aria-hidden="true"
@@ -127,7 +141,7 @@ const ToolDetail = ({ slug }) => {
               )}
 
               {(tool.ribbonPath || tool.actsOn?.length > 0) && (
-                <dl className="mt-6 space-y-4 rounded-2xl border border-brand-blue/8 bg-brand-blue/[0.03] p-4 dark:border-white/8 dark:bg-white/5">
+                <dl className="mt-6 space-y-4 rounded-[15px] border border-brand-blue/8 bg-brand-blue/[0.03] p-4 dark:border-white/8 dark:bg-white/5">
                   {tool.ribbonPath && (
                     <div>
                       <dt className="mb-1.5 flex items-center gap-1.5 text-xs font-display font-700 uppercase tracking-wide text-brand-text/55 dark:text-gray-400">
@@ -272,7 +286,7 @@ const ToolDetail = ({ slug }) => {
                 {prev ? (
                   <Link
                     href={`/docs/arcgis/${prev.slug}`}
-                    className="group rounded-2xl border border-brand-blue/8 p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
+                    className="group rounded-[15px] border border-brand-blue/8 p-4 transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
                   >
                     <span className="flex items-center gap-1.5 text-xs text-brand-text/55 dark:text-gray-400">
                       <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -289,7 +303,7 @@ const ToolDetail = ({ slug }) => {
                 {next && (
                   <Link
                     href={`/docs/arcgis/${next.slug}`}
-                    className="group rounded-2xl border border-brand-blue/8 p-4 text-right transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 sm:col-start-2"
+                    className="group rounded-[15px] border border-brand-blue/8 p-4 text-right transition-colors hover:border-brand-orange/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8 sm:col-start-2"
                   >
                     <span className="flex items-center justify-end gap-1.5 text-xs text-brand-text/55 dark:text-gray-400">
                       {t(UI.next, language)}

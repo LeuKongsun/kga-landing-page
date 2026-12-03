@@ -40,7 +40,7 @@ const toneStyles = {
 const Callout = ({ tone = "info", children }) => {
   const { Icon, wrap, icon } = toneStyles[tone] ?? toneStyles.info;
   return (
-    <div className={`flex gap-3 rounded-2xl border p-4 ${wrap}`}>
+    <div className={`flex gap-3 rounded-[15px] border p-4 ${wrap}`}>
       <Icon className={`mt-0.5 h-5 w-5 flex-shrink-0 ${icon}`} aria-hidden="true" />
       <p className="text-sm leading-relaxed text-brand-text/80 dark:text-gray-200">{children}</p>
     </div>
@@ -92,7 +92,7 @@ const BlockTable = ({ block }) => (
   <div
     role="region"
     tabIndex={0}
-    className="overflow-x-auto rounded-2xl border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
+    className="overflow-x-auto rounded-[15px] border border-brand-blue/8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange/60 dark:border-white/8"
   >
     <table className="w-full text-left text-sm">
       <thead className="bg-brand-blue/[0.04] dark:bg-white/5">
