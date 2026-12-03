@@ -47,6 +47,7 @@ export const programs = [
     ],
     image: "/images/kga-toolbox.png",
     href: "/kga-toolbox",
+    docsHref: "/docs/arcgis",
     cta: "មើល KGA Toolbox for ArcGIS Pro",
     primaryActionLabel: "មើល KGA Toolbox for ArcGIS Pro",
   },
@@ -95,9 +96,10 @@ export const programs = [
     // 16:10, so it fits the featured panel exactly; the 16:9 grid card crops a
     // little off the top and bottom, which the centred QGIS window survives.
     image: "/images/kga-toolbox-cover.png",
-    href: "/docs/qgis",
-    cta: "មើលឯកសារ KGA Toolbox for QGIS",
-    primaryActionLabel: "មើលឯកសារ KGA Toolbox for QGIS",
+    href: "/kga-toolbox-qgis",
+    docsHref: "/docs/qgis",
+    cta: "មើល KGA Toolbox for QGIS",
+    primaryActionLabel: "មើល KGA Toolbox for QGIS",
   },
   {
     id: "geodigitizer",

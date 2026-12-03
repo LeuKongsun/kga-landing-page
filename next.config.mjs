@@ -42,6 +42,10 @@ const nextConfig = {
         destination: "/kga-toolbox.html",
       },
       {
+        source: "/kga-toolbox-qgis",
+        destination: "/kga-toolbox-qgis.html",
+      },
+      {
         source: "/data-creation",
         destination: "/data-creation.html",
       },

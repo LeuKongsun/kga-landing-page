@@ -2,23 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Boxes,
-  CheckCircle2,
   Clock3,
-  ExternalLink,
   Layers3,
   Map,
   PanelTop,
-  Sparkles,
   Table2,
   Wrench,
 } from "lucide-react";
 import { m } from "framer-motion";
 import SectionWrapper from "../../SectionWrapper";
 import { programs } from "./data";
+import { TELEGRAM_URL, contacts } from "../CourseAd/shared";
 
 const iconMap = {
   toolbox: Wrench,
@@ -43,397 +40,217 @@ const ProgramTitle = ({ program, className = "" }) => (
   </span>
 );
 
-// Price is a separate signal from platform, so it gets its own pill rather than
-// being folded into `badge`.
-const FreePill = ({ program, className = "" }) =>
-  program.isFree ? (
-    <span
-      className={`rounded-full border border-emerald-500/30 bg-emerald-500/15 px-2.5 py-1 text-xs font-display font-600 text-emerald-700 backdrop-blur-md dark:text-emerald-300 ${className}`}
-    >
-      ឥតគិតថ្លៃ
-    </span>
-  ) : null;
-
-const ProgramMedia = ({ program, priority = false, className = "" }) => {
-  if (program.image) {
-    return (
-      <Image
-        src={program.image}
-        alt={program.name}
-        fill
-        priority={priority}
-        sizes="(min-width: 1024px) 48vw, (min-width: 768px) 50vw, 100vw"
-        className={`object-cover ${className}`}
-      />
-    );
-  }
-
-  // A missing image is not the same thing as an unreleased program: only the
-  // coming-soon entries get the coming-soon caption and clock.
-  const PlaceholderIcon = program.isComingSoon ? Clock3 : iconMap[program.icon] ?? Layers3;
-
-  return (
-    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-blue/10 via-white to-brand-orange/10 p-8 dark:from-white/10 dark:via-white/[0.03] dark:to-brand-orange/10">
-      <div className="text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-orange/25 bg-brand-orange/10 text-brand-orange">
-          <PlaceholderIcon className="h-8 w-8" aria-hidden="true" />
-        </div>
-        <p className="mt-5 text-xl font-display font-900 text-brand-text dark:text-white">
-          {program.name}
-        </p>
-        {program.isComingSoon && (
-          <p className="mt-2 text-sm font-display font-700 text-brand-orange">
-            នឹងមាននៅពេលអនាគត
-          </p>
-        )}
-      </div>
-    </div>
-  );
+const fade = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.5 },
 };
 
-const ProgramCard = ({ program, index }) => {
-  const cardMedia = (
-    <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-brand-blue/5 to-brand-orange/5 dark:from-white/5 dark:to-white/10">
-      <ProgramMedia program={program} className="transition-transform duration-500 group-hover:scale-105" />
-      <span className="absolute left-3 top-3 rounded-full border border-brand-orange/30 bg-brand-orange/15 px-2.5 py-1 text-xs font-display font-600 text-brand-orange backdrop-blur-md">
-        {program.badge}
-      </span>
-      <FreePill program={program} className="absolute right-3 top-3" />
-    </div>
-  );
+const Arrow = () => (
+  <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+  </svg>
+);
+
+const Check = () => (
+  <svg className="mt-1 h-4 w-4 flex-shrink-0 text-brand-orange" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+  </svg>
+);
+
+const heroPoints = [
+  { Icon: Wrench, title: "ឧបករណ៍សម្រាប់ការងារជាក់ស្តែង" },
+  { Icon: Map, title: "Add-in, Plugin និង Web-GIS" },
+  { Icon: Layers3, title: "មានឯកសារណែនាំ" },
+];
+
+const Eyebrow = ({ children }) => (
+  <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">
+    {children}
+  </span>
+);
+
+const CatalogCard = ({ program, index }) => {
+  const soon = program.isComingSoon;
+  const Media = program.href ? Link : "div";
+  const mediaProps = program.href ? { href: program.href, "aria-label": program.cta } : {};
+  const Icon = iconMap[program.icon] ?? Layers3;
 
   return (
     <m.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      viewport={{ once: true }}
-      className="tool-card group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-blue/8 bg-white dark:border-white/8 dark:bg-white/5"
+      {...fade}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
+      className="group flex flex-col overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl dark:border-white/10 dark:bg-white/5"
     >
-      {program.href ? (
-        <Link href={program.href} className="block" aria-label={program.cta}>
-          {cardMedia}
-        </Link>
-      ) : (
-        cardMedia
-      )}
+      <Media {...mediaProps} className="relative block aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue">
+        {program.image ? (
+          <Image
+            src={program.image}
+            alt={program.name}
+            fill
+            sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-white/80">
+            {soon ? <Clock3 className="h-14 w-14" aria-hidden="true" /> : <Icon className="h-14 w-14" aria-hidden="true" />}
+          </div>
+        )}
+        <span className={`absolute left-3 top-3 inline-flex items-center gap-2 rounded-[5px] px-3 py-1.5 text-xs font-display font-700 text-white shadow-md ${soon ? "bg-brand-blue ring-1 ring-white/30" : "bg-brand-orange"}`}>
+          <span className="h-2 w-2 animate-pulse rounded-full bg-white" />
+          {soon ? "នឹងមាននៅពេលអនាគត" : program.badge}
+        </span>
+        {program.isFree && (
+          <span className="absolute right-3 top-3 rounded-[5px] bg-emerald-500 px-3 py-1.5 text-xs font-display font-700 text-white shadow-md">
+            ឥតគិតថ្លៃ
+          </span>
+        )}
+      </Media>
 
       <div className="flex flex-1 flex-col p-6">
-        {program.href ? (
-          <Link href={program.href}>
-            <h3 className="mb-2 text-2xl font-display font-800 leading-snug text-brand-text transition-colors group-hover:text-brand-orange dark:text-white">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[5px] bg-brand-blue/8 p-2 dark:bg-brand-orange/10">
+            {program.logo ? (
+              <Image src={program.logo} alt="" width={40} height={40} className="h-full w-full object-contain" aria-hidden="true" />
+            ) : (
+              <Icon className="h-5 w-5 text-brand-orange" aria-hidden="true" />
+            )}
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-xl font-display font-900 leading-[1.4] text-brand-text dark:text-white">
               <ProgramTitle program={program} />
-            </h3>
-          </Link>
-        ) : (
-          <h3 className="mb-2 text-2xl font-display font-800 leading-snug text-brand-text dark:text-white">
-            <ProgramTitle program={program} />
-          </h3>
-        )}
+            </h2>
+            <p className="text-xs font-display font-700 text-brand-orange">{program.platform}</p>
+          </div>
+        </div>
 
-        <p className="mb-3 text-sm font-display font-600 text-brand-text/80 dark:text-gray-300">
-          {program.tagline}
-        </p>
+        <p className="mt-4 text-sm font-display font-700 leading-[1.8] text-brand-text/80 dark:text-gray-300">{program.tagline}</p>
+        <p className="mt-2 line-clamp-3 text-sm leading-[1.9] text-brand-text/65 dark:text-gray-400">{program.description}</p>
 
-        <p className="mb-5 text-sm leading-relaxed text-brand-text/60 dark:text-gray-400">
-          {program.description}
-        </p>
-
-        <ul className="mb-6 space-y-2">
+        <ul className="mt-4 space-y-2 border-t border-brand-blue/8 pt-4 dark:border-white/8">
           {program.features.map((feature) => (
-            <li
-              key={feature}
-              className="flex items-start gap-2 text-sm text-brand-text/70 dark:text-gray-300"
-            >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-orange" aria-hidden="true" />
-              {feature}
+            <li key={feature} className="flex items-start gap-2 text-sm leading-[1.7] text-brand-text/80 dark:text-gray-300">
+              <Check />
+              <span>{feature}</span>
             </li>
           ))}
         </ul>
 
-        {program.href ? (
-          <Link
-            href={program.href}
-            className="mt-auto inline-flex items-center justify-center gap-2 rounded-sm bg-brand-orange px-5 py-3 text-sm font-display font-600 text-white shadow-md shadow-brand-orange/20 transition-all hover:bg-brand-orange/90 hover:shadow-lg hover:shadow-brand-orange/30"
-          >
-            {program.cta}
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        ) : (
-          <span className="mt-auto inline-flex items-center justify-center gap-2 rounded-sm border border-brand-blue/10 bg-brand-blue/5 px-5 py-3 text-sm font-display font-700 text-brand-text/70 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
-            {program.cta}
-            <Clock3 className="h-4 w-4" aria-hidden="true" />
-          </span>
-        )}
+        <div className="mt-auto flex flex-col gap-3 pt-6">
+          {program.href ? (
+            <Link
+              href={program.href}
+              className="group/btn inline-flex items-center justify-center gap-2 rounded-sm bg-brand-orange px-6 py-3.5 font-display font-700 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover"
+            >
+              {program.cta}
+              <span className="transition-transform group-hover/btn:translate-x-1"><Arrow /></span>
+            </Link>
+          ) : (
+            <span className="inline-flex items-center justify-center gap-2 rounded-sm border border-brand-blue/10 bg-brand-blue/5 px-6 py-3.5 font-display font-700 text-brand-text/70 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
+              {program.cta}
+              <Clock3 className="h-4 w-4" aria-hidden="true" />
+            </span>
+          )}
+          {program.docsHref && (
+            <Link
+              href={program.docsHref}
+              className="inline-flex items-center justify-center rounded-sm px-6 py-3 text-sm font-display font-700 text-brand-blue ring-2 ring-brand-blue/20 transition-all hover:bg-brand-blue/5 hover:ring-brand-blue/40 dark:text-white dark:ring-white/20 dark:hover:bg-white/10"
+            >
+              ឯកសារណែនាំឧបករណ៍
+            </Link>
+          )}
+        </div>
       </div>
     </m.article>
   );
 };
 
-export const ProgramGrid = () => (
-  <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3">
-    {programs.map((program, index) => (
-      <ProgramCard key={program.name} program={program} index={index} />
-    ))}
-  </div>
-);
-
-const SelectorCard = ({ program, index, active, onSelect, onKeyDown, buttonRef }) => {
-  const Icon = iconMap[program.icon] || Layers3;
-
-  return (
-    <button
-      ref={buttonRef}
-      id={`program-tab-${program.id}`}
-      type="button"
-      role="tab"
-      aria-selected={active}
-      aria-controls={`program-panel-${program.id}`}
-      tabIndex={active ? 0 : -1}
-      onClick={() => onSelect(index)}
-      onKeyDown={(event) => onKeyDown(event, index)}
-      className={`group flex min-h-[116px] w-full items-center gap-4 rounded-2xl border p-5 text-left transition-all focus:outline-none focus:ring-2 focus:ring-brand-orange/60 ${
-        active
-          ? "border-brand-orange/60 bg-white shadow-xl shadow-brand-orange/10 dark:border-brand-orange/70 dark:bg-white/10"
-          : "border-brand-blue/10 bg-white/70 hover:border-brand-orange/30 hover:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.07]"
-      }`}
-    >
-      <span
-        className={`flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border transition-colors ${
-          active
-            ? "border-brand-orange/30 bg-brand-orange/15 text-brand-orange"
-            : "border-brand-blue/10 bg-brand-blue/5 text-brand-text/70 group-hover:text-brand-orange dark:border-white/10 dark:bg-white/5 dark:text-gray-300"
-        }`}
-      >
-        {/* A product with its own logo shows it instead of the generic lucide
-            glyph; the logos are full colour, so they ignore the tile's text
-            colour but still sit on its tint. */}
-        {program.logo ? (
-          <Image
-            src={program.logo}
-            alt=""
-            width={40}
-            height={40}
-            className="h-10 w-10 object-contain"
-            aria-hidden="true"
-          />
-        ) : (
-          <Icon className="h-6 w-6" aria-hidden="true" />
-        )}
-      </span>
-      <span className="min-w-0">
-        {/* shortName keeps the longer product names off a third line in this
-            fixed-height tab. */}
-        <span className="block text-base font-display font-800 text-brand-text dark:text-white md:text-lg">
-          {program.shortName || program.name}
-        </span>
-        <span className="mt-1 flex flex-wrap items-center gap-2 text-sm leading-relaxed text-brand-text/60 dark:text-gray-400">
-          {program.platform}
-          <FreePill program={program} />
-        </span>
-      </span>
-    </button>
-  );
-};
-
 function ProgramShowcase() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const tabRefs = useRef([]);
-  const activeProgram = programs[activeIndex] || programs[0];
-
-  const overviewStats = useMemo(
-    () => [
-      ["កម្មវិធីសកម្ម", `${programs.length}`],
-      ["ការងារ GIS", "ផលិតកម្ម"],
-      ["គោលដៅ", "ប្រើប្រាស់ជាក់ស្តែង"],
-    ],
-    []
-  );
-
-  const handleKeyDown = (event, index) => {
-    const lastIndex = programs.length - 1;
-    let nextIndex = index;
-
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = index === lastIndex ? 0 : index + 1;
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = index === 0 ? lastIndex : index - 1;
-    else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = lastIndex;
-    else return;
-
-    event.preventDefault();
-    setActiveIndex(nextIndex);
-    tabRefs.current[nextIndex]?.focus();
-  };
-
   return (
-    <SectionWrapper className="pt-32 md:pt-36">
-      <div className="custom-screen">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.95fr]">
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-          >
-            <span className="mb-6 inline-flex items-center gap-2 rounded-[5px] border border-brand-orange/20 bg-brand-orange/10 px-4 py-1.5 text-xs font-display font-600 uppercase tracking-wider text-brand-orange">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              កម្មវិធី
-            </span>
-            <h1 className="max-w-3xl text-4xl font-display font-900 leading-[1.25] text-brand-text dark:text-white md:text-5xl lg:text-6xl">
-              កម្មវិធីរបស់ KGA សម្រាប់ការងារ GIS ជាក់ស្តែង
+    <div>
+      {/* ───── Hero ───── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="absolute -top-24 -right-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative text-center">
+          <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <Eyebrow>កម្មវិធី</Eyebrow>
+            <h1 className="mx-auto max-w-3xl text-3xl font-display font-900 leading-[1.5] text-white sm:text-4xl md:text-5xl md:leading-[1.45]">
+              កម្មវិធីរបស់ <span className="text-brand-orange">KGA</span> សម្រាប់ការងារ GIS ជាក់ស្តែង
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-brand-text/65 dark:text-gray-300 md:text-lg">
-              កម្មវិធី និងឧបករណ៍ដែលបង្កើតឡើងសម្រាប់អ្នកជំនាញ GIS ដើម្បីបង្កើនល្បឿន ភាពងាយស្រួល និងគុណភាពការងារ។ ជ្រើសកម្មវិធីខាងក្រោម ដើម្បីមើលព័ត៌មានលម្អិតមុនចូលទៅកាន់ទំព័ររបស់កម្មវិធីនីមួយៗ។
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
+              កម្មវិធី និងឧបករណ៍ដែលបង្កើតឡើងសម្រាប់អ្នកជំនាញ GIS ដើម្បីបង្កើនល្បឿន ភាពងាយស្រួល និងគុណភាពការងារ។
             </p>
-            <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
-              {overviewStats.map(([label, value]) => (
-                <div key={label} className="rounded-2xl border border-brand-blue/10 bg-white/70 p-4 dark:border-white/10 dark:bg-white/[0.04]">
-                  <div className="text-xs font-display font-700 uppercase tracking-wider text-brand-orange">
-                    {label}
-                  </div>
-                  <div className="mt-2 text-lg font-display font-800 text-brand-text dark:text-white">
-                    {value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </m.div>
-
-          <m.div
-            key={activeProgram.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="relative"
-          >
-            <div className="absolute -inset-4 rounded-[15px] bg-brand-orange/10 blur-3xl dark:bg-brand-orange/15" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-2xl shadow-brand-blue/10 dark:border-white/10 dark:bg-white/[0.05] dark:shadow-black/30">
-              <div className="relative aspect-[16/10]">
-                <ProgramMedia program={activeProgram} priority />
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-blue/10 p-5 dark:border-white/10">
-                <div>
-                  <p className="text-xs font-display font-700 uppercase tracking-wider text-brand-orange">
-                    កំពុងមើល
-                  </p>
-                  <p className="mt-1 text-xl font-display font-800 text-brand-text dark:text-white">
-                    {activeProgram.shortName || activeProgram.name}
-                  </p>
-                </div>
-                <span className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-sm border border-brand-orange/30 bg-brand-orange/10 px-3 py-1.5 text-sm font-display font-700 text-brand-orange">
-                    {activeProgram.badge}
+            <ul className="mx-auto mt-10 grid max-w-3xl divide-y divide-white/10 overflow-hidden rounded-[10px] bg-white/[0.07] ring-1 ring-white/15 backdrop-blur-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {heroPoints.map(({ Icon, title }) => (
+                <li key={title} className="flex items-center justify-center gap-3 px-5 py-4 text-left">
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-brand-orange text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.7)]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <FreePill program={activeProgram} />
-                </span>
-              </div>
-            </div>
+                  <span className="font-display font-700 leading-[1.5] text-white">{title}</span>
+                </li>
+              ))}
+            </ul>
           </m.div>
         </div>
+      </section>
 
-        <div className="mt-12" role="tablist" aria-label="ជ្រើសរើសកម្មវិធី KGA">
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {/* ───── Program cards ───── */}
+      <section className="py-16 md:py-24">
+        <div className="custom-screen">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {programs.map((program, index) => (
-              <SelectorCard
-                key={program.id}
-                program={program}
-                index={index}
-                active={activeIndex === index}
-                onSelect={setActiveIndex}
-                onKeyDown={handleKeyDown}
-                buttonRef={(node) => {
-                  tabRefs.current[index] = node;
-                }}
-              />
+              <CatalogCard key={program.id} program={program} index={index} />
             ))}
           </div>
         </div>
+      </section>
 
-        <m.section
-          key={activeProgram.id}
-          id={`program-panel-${activeProgram.id}`}
-          role="tabpanel"
-          aria-labelledby={`program-tab-${activeProgram.id}`}
-          tabIndex={0}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="mt-10 rounded-3xl border border-brand-blue/10 bg-white p-6 shadow-xl shadow-brand-blue/5 outline-none dark:border-white/10 dark:bg-white/[0.04] dark:shadow-black/20 md:p-8"
-        >
-          <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-[5px] bg-brand-orange/10 px-3 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-brand-orange">
-                  {activeProgram.platform}
-                </span>
-                <span className="text-sm text-brand-text/55 dark:text-gray-400">
-                  {activeProgram.badge}
-                </span>
-                <FreePill program={activeProgram} />
-              </div>
-
-              <h2 className="mt-5 text-3xl font-display font-900 leading-tight text-brand-text dark:text-white md:text-4xl">
-                <ProgramTitle program={activeProgram} />
+      {/* ───── Help choosing ───── */}
+      <section className="pb-16 md:pb-24">
+        <div className="custom-screen">
+          <m.div {...fade} className="relative overflow-hidden rounded-[15px] bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue p-6 sm:p-10 md:p-14">
+            <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-orange/25 blur-3xl" />
+            <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-400/10 blur-3xl" />
+            <div
+              className="absolute inset-0 opacity-[0.06]"
+              style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "40px 40px" }}
+            />
+            <div className="relative text-center">
+              <h2 className="mx-auto max-w-3xl text-2xl font-display font-900 leading-[1.5] text-white sm:text-3xl md:text-4xl md:leading-[1.45]">
+                មិនទាន់ប្រាកដថាគួរជ្រើសរើសកម្មវិធីមួយណា?
               </h2>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed text-brand-text/70 dark:text-gray-300 md:text-lg">
-                {activeProgram.details}
+              <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+                ទាក់ទងមកយើងតាម Telegram យើងនឹងជួយណែនាំកម្មវិធីដែលត្រូវនឹងការងារ និងកម្រិតរបស់អ្នក។
               </p>
-
-              <div className="mt-8 grid gap-4 md:grid-cols-2">
-                {activeProgram.highlights.map((highlight) => (
-                  <div key={highlight.title} className="rounded-2xl border border-brand-blue/10 bg-brand-light/70 p-5 dark:border-white/10 dark:bg-white/[0.04]">
-                    <div className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-brand-orange" aria-hidden="true" />
-                      <div>
-                        <h3 className="font-display font-800 text-brand-text dark:text-white">
-                          {highlight.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-brand-text/60 dark:text-gray-400">
-                          {highlight.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+              <div className="mt-8 flex justify-center">
+                <Link
+                  href={TELEGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-3 rounded-sm bg-brand-orange px-9 py-4 text-base font-display font-800 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-orange-hover"
+                >
+                  ទំនាក់ទំនងតាម Telegram
+                  <span className="transition-transform group-hover:translate-x-1"><Arrow /></span>
+                </Link>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-sm">
+                {contacts.map((ct) => (
+                  <Link key={ct.label} href={ct.href} target={ct.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="text-white/80 transition-colors hover:text-brand-orange">
+                    <span className="text-white/50">{ct.label}:</span> <span className="font-display font-700">{ct.value}</span>
+                  </Link>
                 ))}
               </div>
             </div>
-
-            <aside className="rounded-2xl border border-brand-orange/20 bg-brand-orange/5 p-6 dark:bg-brand-orange/10">
-              <p className="text-xs font-display font-700 uppercase tracking-wider text-brand-orange">
-                ទៅកាន់កម្មវិធី
-              </p>
-              <h3 className="mt-4 text-2xl font-display font-900 text-brand-text dark:text-white">
-                <ProgramTitle program={activeProgram} />
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-brand-text/65 dark:text-gray-300">
-                {activeProgram.overview}
-              </p>
-              <ul className="mt-6 space-y-3">
-                {activeProgram.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2 text-sm text-brand-text/70 dark:text-gray-300">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand-orange" aria-hidden="true" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              {activeProgram.href ? (
-                <Link
-                  href={activeProgram.href}
-                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand-orange px-5 py-3 text-sm font-display font-700 text-white shadow-md shadow-brand-orange/20 transition-all hover:bg-brand-orange/90 hover:shadow-lg hover:shadow-brand-orange/30"
-                >
-                  {activeProgram.primaryActionLabel}
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              ) : (
-                <span className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-sm border border-brand-blue/10 bg-white/70 px-5 py-3 text-sm font-display font-700 text-brand-text/70 dark:border-white/10 dark:bg-white/5 dark:text-gray-300">
-                  {activeProgram.primaryActionLabel}
-                  <Clock3 className="h-4 w-4" aria-hidden="true" />
-                </span>
-              )}
-            </aside>
-          </div>
-        </m.section>
-      </div>
-    </SectionWrapper>
+          </m.div>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -462,7 +279,11 @@ export default function Programs({ preview = false }) {
           </p>
         </m.div>
 
-        <ProgramGrid />
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {programs.map((program, index) => (
+            <CatalogCard key={program.id} program={program} index={index} />
+          ))}
+        </div>
 
         <div className="mt-10 flex justify-center">
           <Link

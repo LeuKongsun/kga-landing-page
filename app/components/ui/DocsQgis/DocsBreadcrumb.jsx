@@ -21,6 +21,12 @@ const DocsBreadcrumb = ({ group, parent = null, tool }) => {
         </li>
         <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
         <li>
+          <Link href="/kga-toolbox-qgis" className={crumbLink}>
+            KGA Toolbox for QGIS
+          </Link>
+        </li>
+        <ChevronRight className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
+        <li>
           <Link href="/docs/qgis" className={crumbLink}>
             {t(UI.docsShort, language)}
           </Link>
