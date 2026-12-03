@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Mail, Phone } from "lucide-react";
 import facebook from "../../../../public/icons/facebook.svg";
 import tiktok from "../../../../public/icons/tiktok.svg";
 import youtube from "../../../../public/icons/youtube.svg";
@@ -37,6 +38,8 @@ const socialInfo = [
 const coursesLinks = [
   { label: "All Courses", href: "/courses" },
   { label: "Course Announcement", href: "/course-announcement" },
+  { label: "Programs", href: "/program" },
+  { label: "Projects", href: "/project" },
   { label: "About Us", href: "/about" },
 ];
 
@@ -45,6 +48,7 @@ const productLinks = [
   { label: "ArcGIS Pro Docs", href: "/docs/arcgis" },
   { label: "QGIS Plugin Docs", href: "/docs/qgis" },
   { label: "Blog", href: "/blog" },
+  { label: "OpenKGA", href: "/openkga" },
   { label: "Our Students", href: "/our-student" },
   { label: "Contact", href: "/contact" },
 ];
@@ -77,20 +81,45 @@ const communityLinks = [
   },
 ];
 
+const columnHeading = "mb-5 font-display text-sm font-800 uppercase tracking-wider text-white";
+const columnLink = "font-body text-sm text-white/60 transition-colors hover:text-brand-orange";
+
 const Footer = () => (
-  <footer className="bg-brand-blue-deeper dark:bg-[#060E1A] border-t border-white/5">
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
+  <footer className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue-deeper dark:from-[#060E1A] dark:via-[#0B1929] dark:to-[#060E1A]">
+    <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-orange/15 blur-3xl" />
+    <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
+    <div
+      className="pointer-events-none absolute inset-0 opacity-[0.05]"
+      style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+    />
+    <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-brand-orange via-brand-orange/60 to-transparent" />
+
+    <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mb-14 grid grid-cols-1 gap-10 md:grid-cols-5">
         {/* ───── Brand Column ───── */}
         <div className="md:col-span-2">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="font-display font-800 text-lg text-white tracking-tight">
-              Khmer <span className="text-brand-orange">GRS</span> Academy
-            </span>
-          </div>
-          <p className="text-white/40 text-sm leading-relaxed max-w-sm mb-6 font-body">
+          <span className="mb-4 block font-display text-xl font-900 tracking-tight text-white">
+            Khmer <span className="text-brand-orange">GRS</span> Academy
+          </span>
+          <div className="mb-5 h-1 w-12 rounded-full bg-brand-orange" />
+          <p className="mb-6 max-w-sm font-body text-sm leading-[1.9] text-white/65">
             វេទិកាសិក្សា GIS លំដាប់វិជ្ជាជីវៈជាភាសាខ្មែរ — ពីមូលដ្ឋានគ្រឹះរហូតដល់កម្រិតជឿនលឿន ដើម្បីផ្តល់សមត្ថភាពដល់អ្នកវិភាគទិន្នន័យលំហ។
           </p>
+
+          <ul className="mb-6 space-y-2.5 font-body text-sm text-white/70">
+            <li>
+              <a href="tel:+85581373833" className="inline-flex items-center gap-2.5 transition-colors hover:text-brand-orange">
+                <Phone className="h-4 w-4 text-brand-orange" aria-hidden="true" />
+                081 37 38 33
+              </a>
+            </li>
+            <li>
+              <a href="mailto:academy@khmergrs.com" className="inline-flex items-center gap-2.5 transition-colors hover:text-brand-orange">
+                <Mail className="h-4 w-4 text-brand-orange" aria-hidden="true" />
+                academy@khmergrs.com
+              </a>
+            </li>
+          </ul>
 
           {/* Social media icons */}
           <div className="flex items-center gap-2.5">
@@ -101,14 +130,14 @@ const Footer = () => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={item.label}
-                className="w-9 h-9 rounded-lg bg-white/8 border border-white/8 flex items-center justify-center hover:border-brand-orange/30 hover:bg-brand-orange/10 transition-all group"
+                className="group flex h-10 w-10 items-center justify-center rounded-[5px] border border-white/15 bg-white/10 transition-all hover:-translate-y-0.5 hover:border-brand-orange hover:bg-brand-orange"
               >
                 <Image
                   src={item.icon}
                   alt={item.label}
                   width={16}
                   height={16}
-                  className="opacity-40 group-hover:opacity-100 transition-opacity invert"
+                  className="invert opacity-70 transition-opacity group-hover:opacity-100"
                 />
               </Link>
             ))}
@@ -117,16 +146,11 @@ const Footer = () => (
 
         {/* ───── Courses Column ───── */}
         <div>
-          <h4 className="font-display font-700 text-white text-sm mb-4">
-            Courses
-          </h4>
-          <ul className="flex flex-col gap-2.5">
+          <h4 className={columnHeading}>Courses</h4>
+          <ul className="flex flex-col gap-3">
             {coursesLinks.map((link, idx) => (
               <li key={idx}>
-                <Link
-                  href={link.href}
-                  className="text-sm text-white/40 hover:text-brand-orange transition-colors font-body"
-                >
+                <Link href={link.href} className={columnLink}>
                   {link.label}
                 </Link>
               </li>
@@ -136,10 +160,8 @@ const Footer = () => (
 
         {/* ───── Product Column ───── */}
         <div>
-          <h4 className="font-display font-700 text-white text-sm mb-4">
-            Product
-          </h4>
-          <ul className="flex flex-col gap-2.5">
+          <h4 className={columnHeading}>Product</h4>
+          <ul className="flex flex-col gap-3">
             {productLinks.map((link, idx) => (
               <li key={idx}>
                 <Link
@@ -148,7 +170,7 @@ const Footer = () => (
                     target: "_blank",
                     rel: "noopener noreferrer",
                   })}
-                  className="text-sm text-white/40 hover:text-brand-orange transition-colors font-body"
+                  className={columnLink}
                 >
                   {link.label}
                 </Link>
@@ -159,25 +181,17 @@ const Footer = () => (
 
         {/* ───── Community Column ───── */}
         <div>
-          <h4 className="font-display font-700 text-white text-sm mb-4">
-            Community
-          </h4>
-          <ul className="flex flex-col gap-2.5">
+          <h4 className={columnHeading}>Community</h4>
+          <ul className="flex flex-col gap-3">
             {communityLinks.map((link, idx) => (
               <li key={idx}>
                 <Link
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-white/40 hover:text-brand-orange transition-colors font-body flex items-center gap-2"
+                  className={`${columnLink} flex items-center gap-2`}
                 >
-                  <Image
-                    src={link.icon}
-                    alt=""
-                    width={14}
-                    height={14}
-                    className="opacity-40 invert"
-                  />
+                  <Image src={link.icon} alt="" width={14} height={14} className="invert opacity-60" />
                   {link.label}
                 </Link>
               </li>
@@ -187,22 +201,16 @@ const Footer = () => (
       </div>
 
       {/* ───── Bottom bar ───── */}
-      <div className="pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p className="text-white/30 text-xs font-mono">
+      <div className="flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-8 sm:flex-row">
+        <p className="font-mono text-xs text-white/55">
           © 2026 Khmer GRS Academy. All rights reserved.
         </p>
         <div className="flex items-center gap-4">
-          <Link
-            href="/privacy"
-            className="text-white/30 hover:text-white/60 text-xs transition-colors font-body"
-          >
+          <Link href="/privacy" className="font-body text-xs text-white/55 transition-colors hover:text-brand-orange">
             Privacy Policy
           </Link>
-          <span className="text-white/10">|</span>
-          <Link
-            href="/terms"
-            className="text-white/30 hover:text-white/60 text-xs transition-colors font-body"
-          >
+          <span className="text-white/20">|</span>
+          <Link href="/terms" className="font-body text-xs text-white/55 transition-colors hover:text-brand-orange">
             Terms of Service
           </Link>
         </div>
