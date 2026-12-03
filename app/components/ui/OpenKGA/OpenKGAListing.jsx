@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
 import { PlayCircle } from "lucide-react";
-import SectionWrapper from "../../SectionWrapper";
 import DatasetStats from "./DatasetStats";
 import DatasetShareButton from "./DatasetShareButton";
 import {
@@ -133,29 +132,31 @@ const OpenKGAListing = () => {
     TOPIC_CATEGORIES.find((c) => c.slug === slug) || TOPIC_CATEGORIES[0];
 
   return (
-    <main className="pt-24 md:pt-32">
-      <SectionWrapper>
-        <div className="flex flex-col items-center">
-          {/* ───── Hero ───── */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12 max-w-3xl px-4"
-          >
-            <span className="inline-block px-4 py-1.5 mb-6 text-xs font-display font-600 tracking-wider uppercase rounded-[5px] bg-brand-orange/10 text-brand-orange border border-brand-orange/20">
+    <main>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative text-center">
+          <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">
               OpenKGA
             </span>
-            <h1 className="text-3xl md:text-5xl font-display font-800 leading-[1.4] mb-4 text-brand-text dark:text-white">
-              ទិន្នន័យ GIS បើកចំហ
+            <h1 className="mx-auto max-w-3xl font-display text-3xl font-900 leading-[1.5] text-white sm:text-4xl md:text-5xl md:leading-[1.45]">
+              ទិន្នន័យ <span className="text-brand-orange">GIS</span> បើកចំហ
             </h1>
-            <div className="w-16 h-1.5 bg-brand-orange mx-auto rounded-full mb-6"></div>
-            <p className="text-base md:text-lg text-brand-text/60 dark:text-gray-400 leading-relaxed font-body">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
               ទិន្នន័យ GIS ឥតគិតថ្លៃសម្រាប់ការសិក្សា ស្រាវជ្រាវ និងការអនុវត្តជាក់ស្តែង។
             </p>
           </m.div>
+        </div>
+      </section>
 
+      <section className="py-12 md:py-16">
+        <div className="flex flex-col items-center">
           {/* ───── Topic Tabs ───── */}
           <div className="custom-screen w-full mb-4">
             <div className="flex flex-wrap justify-center gap-2 md:gap-3">
@@ -301,7 +302,7 @@ const OpenKGAListing = () => {
                 </div>
 
                 {/* Sidebar info card */}
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-blue to-brand-blue/90 dark:from-white/5 dark:to-white/10 border border-brand-blue/20 dark:border-white/8 p-5">
+                <div className="relative overflow-hidden rounded-[15px] bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue p-6">
                   <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-orange/15 blur-2xl"></div>
                   <div className="relative">
                     <h4 className="text-base font-display font-700 text-white mb-2">
@@ -312,7 +313,7 @@ const OpenKGAListing = () => {
                     </p>
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-display font-600 px-4 py-2 bg-brand-orange text-white rounded-sm hover:bg-brand-orange/90 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-brand-orange px-4 py-2.5 text-xs font-display font-700 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover"
                     >
                       ទាក់ទងយើង
                       <svg className="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
@@ -326,7 +327,7 @@ const OpenKGAListing = () => {
               {/* Datasets grid */}
               <div id="openkga-datasets" className="scroll-mt-28">
                 {filteredDatasets.length === 0 ? (
-                  <div className="bg-brand-blue/5 dark:bg-white/5 border border-dashed border-brand-blue/20 dark:border-white/10 rounded-2xl p-12 text-center">
+                  <div className="rounded-[15px] border border-dashed border-brand-blue/20 bg-brand-blue/5 p-12 text-center dark:border-white/10 dark:bg-white/5">
                     <p className="text-base font-display font-600 text-brand-text/60 dark:text-gray-400 mb-2">
                       មិនមានទិន្នន័យត្រូវនឹងលក្ខខណ្ឌស្វែងរក
                     </p>
@@ -349,7 +350,7 @@ const OpenKGAListing = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -10 }}
                             transition={{ duration: 0.4, delay: idx * 0.05 }}
-                            className="tool-card bg-white dark:bg-white/5 rounded-2xl border border-brand-blue/8 dark:border-white/8 overflow-hidden group flex flex-col"
+                            className="group flex flex-col overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-2xl dark:border-white/10 dark:bg-white/5"
                           >
                             <Link href={`/openkga/${ds.slug}`} className="block">
                               <div className="relative aspect-[16/10] overflow-hidden bg-brand-blue/5 dark:bg-white/5">
@@ -362,11 +363,11 @@ const OpenKGAListing = () => {
                                   />
                                 )}
                                 <span
-                                  className={`absolute top-3 left-3 text-xs font-display font-600 px-2.5 py-1 rounded-full border backdrop-blur-md ${categoryStyles[cat.color]}`}
+                                  className={`absolute top-3 left-3 text-xs font-display font-700 px-3 py-1.5 rounded-[5px] border backdrop-blur-md ${categoryStyles[cat.color]}`}
                                 >
                                   {cat.label}
                                 </span>
-                                <span className="absolute top-3 right-3 text-xs font-display font-600 px-2.5 py-1 rounded-md bg-black/60 text-white backdrop-blur-md">
+                                <span className="absolute top-3 right-3 text-xs font-display font-700 px-3 py-1.5 rounded-[5px] bg-brand-blue-deeper/80 text-white backdrop-blur-md">
                                   {ds.fileFormat.split(" ")[0]}
                                 </span>
                               </div>
@@ -511,7 +512,7 @@ const OpenKGAListing = () => {
             </div>
           </div>
         </div>
-      </SectionWrapper>
+      </section>
     </main>
   );
 };
