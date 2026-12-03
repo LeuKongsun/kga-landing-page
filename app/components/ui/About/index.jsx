@@ -8,7 +8,6 @@ import {
   BookOpen,
   BrainCircuit,
   CheckCircle2,
-  Compass,
   Database,
   GraduationCap,
   Handshake,
@@ -121,107 +120,107 @@ const copy = {
 const pillarIcons = [GraduationCap, BrainCircuit, Database, Handshake];
 const storyIcons = [Lightbulb, Users];
 
+const fade = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+};
+
 function FadeIn({ children, className = "", delay = 0 }) {
   return (
-    <m.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.45, delay }}
-      className={className}
-    >
+    <m.div {...fade} transition={{ duration: 0.5, delay }} className={className}>
       {children}
     </m.div>
   );
 }
 
 function SectionHeader({ eyebrow, title, lead, align = "center" }) {
+  const center = align === "center";
   return (
-    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-xl"}>
       {eyebrow ? (
-        <span className="mb-4 inline-flex rounded-[5px] border border-brand-orange/20 bg-brand-orange/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-[0.18em] text-brand-orange">
+        <span className="mb-4 inline-block rounded-[5px] border border-brand-orange/20 bg-brand-orange/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-brand-orange">
           {eyebrow}
         </span>
       ) : null}
-      <h2 className="font-display text-3xl font-800 leading-[1.35] text-brand-text dark:text-white md:text-4xl">
-        {title}
-      </h2>
-      {lead ? <p className="mt-4 text-base leading-8 text-brand-text/70 dark:text-gray-300 md:text-lg">{lead}</p> : null}
+      <h2 className="font-display text-2xl font-800 leading-[1.5] text-brand-text dark:text-white md:text-4xl">{title}</h2>
+      <div className={`mt-4 h-1.5 w-16 rounded-full bg-brand-orange ${center ? "mx-auto" : ""}`} />
+      {lead ? <p className="mt-5 text-base leading-[1.9] text-brand-text/65 dark:text-gray-400 md:text-lg">{lead}</p> : null}
     </div>
   );
 }
+
+const Glow = ({ grid = 48 }) => (
+  <>
+    <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+    <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+    <div
+      className="absolute inset-0 opacity-[0.07]"
+      style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: `${grid}px ${grid}px` }}
+    />
+  </>
+);
+
+const primaryBtn =
+  "group inline-flex items-center justify-center gap-2 rounded-sm bg-brand-orange px-8 py-3.5 font-display font-700 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover";
+const ghostLight =
+  "inline-flex items-center justify-center gap-2 rounded-sm px-8 py-3.5 font-display font-700 text-white ring-2 ring-white/30 transition-all hover:bg-white/10 hover:ring-white/60";
 
 export default function About() {
   const { language } = useLanguage();
   const text = copy[language === "en" ? "en" : "km"];
 
   return (
-    <div data-language-switch className="overflow-hidden pt-24">
-      <section className="grid-bg">
-        <div className="custom-screen grid gap-10 py-16 md:py-20 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-          <FadeIn className="max-w-3xl">
-            <span className="mb-5 inline-flex rounded-[5px] border border-brand-blue/10 bg-white/70 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-[0.18em] text-brand-blue shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-blue-200">
+    <div data-language-switch className="overflow-hidden">
+      {/* ───── Hero ───── */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-16 pt-28 md:pb-24 md:pt-36">
+        <Glow />
+        <div className="custom-screen relative text-center">
+          <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[15px] bg-white p-3 shadow-2xl">
+              <Image src={kgaLogo} alt={text.logoAlt} className="h-full w-full object-contain" priority />
+            </div>
+            <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">
               {text.eyebrow}
             </span>
-            <h1 className="font-display text-4xl font-900 leading-[1.22] text-brand-text dark:text-white md:text-6xl">
+            <h1 className="mx-auto max-w-4xl font-display text-3xl font-900 leading-[1.5] text-white sm:text-4xl md:text-5xl md:leading-[1.45]">
               {text.title}
             </h1>
-            <p className="mt-6 text-lg leading-9 text-brand-text/75 dark:text-gray-200">{text.lead}</p>
-            <p className="mt-4 text-base leading-8 text-brand-text/65 dark:text-gray-300">{text.intro}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/courses" className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand-orange px-6 py-3 text-sm font-display font-700 text-white shadow-lg shadow-brand-orange/20 transition-all hover:bg-brand-orange-hover">
-                {text.ctaCourses}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/project" className="inline-flex items-center justify-center gap-2 rounded-sm border border-brand-orange/30 bg-brand-orange/10 px-6 py-3 text-sm font-display font-700 text-brand-orange transition-colors hover:bg-brand-orange hover:text-white">
-                {text.ctaProject}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/openkga" className="inline-flex items-center justify-center gap-2 rounded-sm border border-brand-blue/15 bg-white/70 px-6 py-3 text-sm font-display font-700 text-brand-blue transition-colors hover:border-brand-orange/40 hover:text-brand-orange dark:border-white/10 dark:bg-white/5 dark:text-white">
-                {text.ctaOpen}
-              </Link>
-            </div>
-          </FadeIn>
+            <p className="mx-auto mt-6 max-w-3xl text-base leading-[1.9] text-white/80 md:text-lg">{text.lead}</p>
+            <p className="mx-auto mt-3 max-w-3xl text-sm leading-[1.9] text-white/65 md:text-base">{text.intro}</p>
 
-          <FadeIn delay={0.1}>
-            <div className="rounded-3xl border border-brand-blue/10 bg-white/80 p-6 shadow-2xl shadow-brand-blue/10 dark:border-white/10 dark:bg-white/[0.06] dark:shadow-black/20">
-              <div className="flex items-center gap-5 border-b border-brand-blue/10 pb-6 dark:border-white/10">
-                <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-blue/5 p-4 dark:bg-white/10">
-                  <Image src={kgaLogo} alt={text.logoAlt} className="h-full w-full object-contain" />
-                </div>
-                <div>
-                  <p className="text-sm font-display font-700 uppercase tracking-[0.2em] text-brand-orange">Khmer GRS Academy</p>
-                  <p className="mt-2 text-sm leading-6 text-brand-text/65 dark:text-gray-300">GIS - Remote Sensing - Geospatial Technologies</p>
-                </div>
-              </div>
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {text.stats.map(([value, label]) => (
-                  <div key={label} className="rounded-2xl border border-brand-blue/10 bg-brand-light/70 p-4 text-center dark:border-white/10 dark:bg-[#0B1929]/60">
-                    <div className="font-display text-2xl font-900 text-brand-blue dark:text-brand-orange">{value}</div>
-                    <div className="mt-1 text-xs font-700 text-brand-text/60 dark:text-gray-300">{label}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 rounded-2xl bg-brand-blue p-5 text-white dark:bg-brand-blue-dark">
-                <div className="flex items-start gap-3">
-                  <Compass className="mt-1 h-5 w-5 flex-none text-brand-orange" />
-                  <p className="text-sm leading-7 text-white/85">{text.mission}</p>
-                </div>
-              </div>
+            <ul className="mx-auto mt-10 grid max-w-3xl divide-y divide-white/10 overflow-hidden rounded-[10px] bg-white/[0.07] ring-1 ring-white/15 backdrop-blur-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              {text.stats.map(([value, label]) => (
+                <li key={label} className="px-5 py-4">
+                  <p className="font-display text-2xl font-900 text-brand-orange">{value}</p>
+                  <p className="mt-0.5 text-sm font-display font-700 text-white/80">{label}</p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link href="/courses" className={primaryBtn}>
+                {text.ctaCourses}
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link href="/project" className={ghostLight}>{text.ctaProject}</Link>
+              <Link href="/openkga" className={ghostLight}>{text.ctaOpen}</Link>
             </div>
-          </FadeIn>
+          </m.div>
         </div>
       </section>
 
-      <SectionWrapper className="bg-brand-light dark:bg-[#0B1929]">
+      {/* ───── Mission ───── */}
+      <SectionWrapper>
         <div className="custom-screen">
           <FadeIn><SectionHeader eyebrow={text.missionEyebrow} title={text.missionTitle} lead={text.mission} /></FadeIn>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {text.missionPoints.map((point, index) => (
-              <FadeIn key={point} delay={index * 0.06}>
-                <div className="h-full rounded-2xl border border-brand-blue/10 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[0.05]">
-                  <CheckCircle2 className="mb-4 h-6 w-6 text-brand-orange" />
-                  <p className="text-sm leading-7 text-brand-text/75 dark:text-gray-200">{point}</p>
+              <FadeIn key={point} delay={index * 0.08}>
+                <div className="tool-card relative h-full overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white p-6 shadow-lg dark:border-white/10 dark:bg-white/5">
+                  <span className="absolute -right-2 -top-4 select-none font-display text-7xl font-900 text-brand-orange/10">{String(index + 1).padStart(2, "0")}</span>
+                  <CheckCircle2 className="relative mb-4 h-6 w-6 text-brand-orange" />
+                  <p className="relative text-sm font-display font-700 leading-[1.9] text-brand-text/85 dark:text-gray-200">{point}</p>
                 </div>
               </FadeIn>
             ))}
@@ -229,34 +228,37 @@ export default function About() {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper>
+      {/* ───── What we do ───── */}
+      <section className="bg-brand-blue/[0.04] py-16 dark:bg-white/[0.02] md:py-24">
         <div className="custom-screen">
           <FadeIn><SectionHeader title={text.whatTitle} lead={text.whatLead} /></FadeIn>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {text.pillars.map(([title, body], index) => {
               const Icon = pillarIcons[index];
               return (
-                <FadeIn key={title} delay={index * 0.05}>
-                  <article className="tool-card h-full rounded-2xl border border-brand-blue/10 bg-white p-6 dark:border-white/10 dark:bg-white/[0.05]">
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-orange/10 text-brand-orange"><Icon className="h-6 w-6" /></div>
-                    <h3 className="font-display text-xl font-800 leading-snug text-brand-text dark:text-white">{title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-brand-text/65 dark:text-gray-300">{body}</p>
+                <FadeIn key={title} delay={(index % 2) * 0.08}>
+                  <article className="group relative h-full overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white p-7 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-2xl dark:border-white/10 dark:bg-white/5">
+                    <div className="absolute left-0 top-0 h-1.5 w-full bg-brand-orange" />
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-[5px] bg-brand-blue text-white"><Icon className="h-6 w-6" /></span>
+                    <h3 className="mt-5 font-display text-xl font-800 leading-[1.6] text-brand-text dark:text-white">{title}</h3>
+                    <p className="mt-3 text-sm leading-[1.9] text-brand-text/70 dark:text-gray-300">{body}</p>
                   </article>
                 </FadeIn>
               );
             })}
           </div>
         </div>
-      </SectionWrapper>
+      </section>
 
-      <SectionWrapper className="bg-white/45 dark:bg-white/[0.03]">
+      {/* ───── Training areas ───── */}
+      <SectionWrapper>
         <div className="custom-screen grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
           <FadeIn><SectionHeader align="left" title={text.trainingTitle} lead={text.trainingLead} /></FadeIn>
           <div className="grid gap-3 sm:grid-cols-2">
             {text.training.map((area, index) => (
-              <FadeIn key={area} delay={index * 0.025}>
-                <div className="flex min-h-14 items-center gap-3 rounded-2xl border border-brand-blue/10 bg-white px-4 py-3 dark:border-white/10 dark:bg-[#0B1929]/70">
-                  <Layers3 className="h-5 w-5 flex-none text-brand-orange" />
+              <FadeIn key={area} delay={index * 0.03}>
+                <div className="flex min-h-14 items-center gap-3 rounded-[10px] border border-brand-blue/10 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-white/5">
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[5px] bg-brand-orange/10 text-brand-orange"><Layers3 className="h-5 w-5" /></span>
                   <span className="text-sm font-display font-700 text-brand-text dark:text-white">{area}</span>
                 </div>
               </FadeIn>
@@ -265,38 +267,44 @@ export default function About() {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper>
-        <div className="custom-screen grid gap-8 lg:grid-cols-[1fr_0.92fr] lg:items-center">
+      {/* ───── Teaching philosophy ───── */}
+      <section className="bg-brand-blue/[0.04] py-16 dark:bg-white/[0.02] md:py-24">
+        <div className="custom-screen">
           <FadeIn>
-            <div className="rounded-3xl bg-brand-blue p-7 text-white shadow-xl shadow-brand-blue/15 dark:bg-brand-blue-dark">
-              <span className="mb-4 inline-flex rounded-[5px] bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-[0.18em] text-brand-orange">{text.philosophyEyebrow}</span>
-              <h2 className="font-display text-3xl font-900 leading-[1.35] md:text-4xl">{text.philosophyTitle}</h2>
-              <p className="mt-5 text-base leading-8 text-white/82">{text.philosophy}</p>
+            <div className="relative overflow-hidden rounded-[15px] bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue p-6 sm:p-10 md:p-14">
+              <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-orange/25 blur-3xl" />
+              <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sky-400/10 blur-3xl" />
+              <div className="relative grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+                <div>
+                  <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">{text.philosophyEyebrow}</span>
+                  <h2 className="font-display text-2xl font-900 leading-[1.5] text-white sm:text-3xl md:text-4xl md:leading-[1.45]">{text.philosophyTitle}</h2>
+                  <p className="mt-5 text-base leading-[1.9] text-white/75 md:text-lg">{text.philosophy}</p>
+                </div>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {text.philosophyPoints.map((point) => (
+                    <li key={point} className="flex items-center gap-3 rounded-[10px] bg-white/[0.07] px-4 py-3 ring-1 ring-white/15 backdrop-blur-sm">
+                      <Target className="h-5 w-5 flex-none text-brand-orange" />
+                      <span className="text-sm font-display font-600 leading-[1.7] text-white/90">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </FadeIn>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {text.philosophyPoints.map((point, index) => (
-              <FadeIn key={point} delay={index * 0.04}>
-                <div className="flex min-h-16 items-center gap-3 rounded-2xl border border-brand-blue/10 bg-white px-4 py-3 dark:border-white/10 dark:bg-white/[0.05]">
-                  <Target className="h-5 w-5 flex-none text-brand-orange" />
-                  <span className="text-sm leading-6 text-brand-text/75 dark:text-gray-200">{point}</span>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
         </div>
-      </SectionWrapper>
+      </section>
 
-      <SectionWrapper className="bg-brand-light dark:bg-[#0B1929]">
-        <div className="custom-screen grid gap-5 md:grid-cols-2">
+      {/* ───── Innovation & community ───── */}
+      <SectionWrapper>
+        <div className="custom-screen grid gap-6 md:grid-cols-2">
           {[[text.innovationTitle, text.innovation], [text.communityTitle, text.community]].map(([title, body], index) => {
             const Icon = storyIcons[index];
             return (
-              <FadeIn key={title} delay={index * 0.08}>
-                <article className="h-full rounded-3xl border border-brand-blue/10 bg-white p-7 dark:border-white/10 dark:bg-white/[0.05]">
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-blue/10 text-brand-blue dark:bg-brand-orange/10 dark:text-brand-orange"><Icon className="h-6 w-6" /></div>
-                  <h2 className="font-display text-2xl font-900 leading-snug text-brand-text dark:text-white">{title}</h2>
-                  <p className="mt-4 text-sm leading-7 text-brand-text/68 dark:text-gray-300">{body}</p>
+              <FadeIn key={title} delay={index * 0.1}>
+                <article className="h-full rounded-[15px] border border-brand-blue/10 bg-white p-7 shadow-lg dark:border-white/10 dark:bg-white/5">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-[5px] bg-brand-orange/10 text-brand-orange"><Icon className="h-6 w-6" /></span>
+                  <h2 className="mt-5 font-display text-2xl font-900 leading-[1.5] text-brand-text dark:text-white">{title}</h2>
+                  <p className="mt-4 text-sm leading-[1.9] text-brand-text/70 dark:text-gray-300">{body}</p>
                 </article>
               </FadeIn>
             );
@@ -304,25 +312,30 @@ export default function About() {
         </div>
       </SectionWrapper>
 
-      <SectionWrapper>
+      {/* ───── Vision ───── */}
+      <section className="pb-16 md:pb-24">
         <div className="custom-screen">
           <FadeIn>
-            <div className="rounded-3xl border border-brand-blue/10 bg-white p-8 text-center shadow-xl shadow-brand-blue/10 dark:border-white/10 dark:bg-white/[0.05] md:p-12">
-              <span className="mb-4 inline-flex rounded-[5px] border border-brand-orange/20 bg-brand-orange/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-[0.18em] text-brand-orange">{text.visionEyebrow}</span>
-              <h2 className="mx-auto max-w-4xl font-display text-3xl font-900 leading-[1.35] text-brand-text dark:text-white md:text-5xl">{text.visionTitle}</h2>
-              <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-brand-text/70 dark:text-gray-300 md:text-lg">{text.vision}</p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand-orange px-6 py-3 text-sm font-display font-700 text-white shadow-lg shadow-brand-orange/20 transition-all hover:bg-brand-orange-hover">
-                  {text.visionAction}<Users className="h-4 w-4" />
-                </Link>
-                <Link href="/courses" className="inline-flex items-center justify-center gap-2 rounded-sm border border-brand-blue/15 px-6 py-3 text-sm font-display font-700 text-brand-blue transition-colors hover:border-brand-orange/40 hover:text-brand-orange dark:border-white/10 dark:text-white">
-                  <BookOpen className="h-4 w-4" />{text.ctaCourses}
-                </Link>
+            <div className="relative overflow-hidden rounded-[15px] bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue p-6 sm:p-10 md:p-14">
+              <Glow grid={40} />
+              <div className="relative text-center">
+                <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">{text.visionEyebrow}</span>
+                <h2 className="mx-auto max-w-4xl font-display text-2xl font-900 leading-[1.5] text-white sm:text-3xl md:text-5xl md:leading-[1.45]">{text.visionTitle}</h2>
+                <p className="mx-auto mt-4 max-w-2xl text-base leading-[1.9] text-white/75 md:text-lg">{text.vision}</p>
+                <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+                  <Link href="/contact" className={primaryBtn}>
+                    {text.visionAction}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  <Link href="/courses" className={ghostLight}>
+                    <BookOpen className="h-4 w-4" />{text.ctaCourses}
+                  </Link>
+                </div>
               </div>
             </div>
           </FadeIn>
         </div>
-      </SectionWrapper>
+      </section>
     </div>
   );
 }
