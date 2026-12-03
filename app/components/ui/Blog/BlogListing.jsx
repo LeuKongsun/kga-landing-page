@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
-import SectionWrapper from "../../SectionWrapper";
 import BlogShareButton from "./BlogShareButton";
 import BlogStats from "./BlogStats";
 import { useLanguage } from "../../LanguageProvider";
@@ -127,49 +126,31 @@ const BlogListing = () => {
   const getCategoryLabel = (slug) => getLocalizedCategoryLabel(slug, language);
 
   return (
-    <main key={language} data-language-switch className="pt-24 md:pt-32">
-      <SectionWrapper>
-        <div className="flex flex-col items-center">
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12 max-w-3xl px-4"
-          >
-            <span className="inline-block px-4 py-1.5 mb-6 text-xs font-display font-600 tracking-wider uppercase rounded-[5px] bg-brand-orange/10 text-brand-orange border border-brand-orange/20">
+    <main key={language} data-language-switch>
+      <section className="relative overflow-hidden bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-orange/20 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "48px 48px" }}
+        />
+        <div className="custom-screen relative text-center">
+          <m.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <span className="mb-4 inline-block rounded-[5px] border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-display font-700 uppercase tracking-wider text-white">
               Blog
             </span>
-            <h1 className="text-3xl md:text-5xl font-display font-800 leading-[1.4] mb-4 text-brand-text dark:text-white">
-              {isEnglish ? "Content & GIS News" : "មាតិកា និងព័ត៌មាន GIS"}
+            <h1 className="mx-auto max-w-3xl font-display text-3xl font-900 leading-[1.5] text-white sm:text-4xl md:text-5xl md:leading-[1.45]">
+              {isEnglish ? <>Content &amp; <span className="text-brand-orange">GIS News</span></> : <>មាតិកា និងព័ត៌មាន <span className="text-brand-orange">GIS</span></>}
             </h1>
-            <div className="w-16 h-1.5 bg-brand-orange mx-auto rounded-full mb-6"></div>
-            <p className="text-base md:text-lg text-brand-text/60 dark:text-gray-400 leading-relaxed font-body">
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
               {isEnglish ? "Video tutorials, tips and tricks, and the latest GIS news." : "វីដេអូ tutorials, tips & tricks, និងព័ត៌មានថ្មីៗស្តីពីពិភព GIS។"}
             </p>
           </m.div>
+        </div>
+      </section>
 
-          <div className="custom-screen w-full mb-8">
-            <div className="flex flex-wrap justify-center gap-2 md:gap-3">
-              {CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat.slug;
-                return (
-                  <button
-                    key={cat.slug}
-                    onClick={() => setActiveCategory(cat.slug)}
-                    className={`px-4 md:px-5 py-2 rounded-sm text-sm font-display font-600 transition-all ${
-                      isActive
-                        ? "bg-brand-orange text-white shadow-md shadow-brand-orange/20"
-                        : "bg-brand-blue/8 dark:bg-white/5 text-brand-text/70 dark:text-gray-300 hover:bg-brand-blue/15 dark:hover:bg-white/10"
-                    }`}
-                  >
-                    {getCategoryLabel(cat.slug)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
+      <section className="py-12 md:py-16">
+        <div className="flex flex-col items-center">
           <div className="custom-screen w-full">
             <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8">
               <aside className="lg:sticky lg:top-28 lg:self-start space-y-6">
@@ -183,7 +164,7 @@ const BlogListing = () => {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={isEnglish ? "Search articles..." : "ស្វែងរកអត្ថបទ..."}
-                      className="w-full px-4 py-2.5 pl-10 text-sm bg-white dark:bg-white/5 border border-brand-blue/8 dark:border-white/8 rounded-xl text-brand-text dark:text-white placeholder:text-brand-text/40 dark:placeholder:text-gray-500 focus:outline-none focus:border-brand-orange/50 transition-colors font-body"
+                      className="w-full px-4 py-3 pl-10 text-sm bg-white dark:bg-white/5 border border-brand-blue/10 dark:border-white/10 rounded-[10px] shadow-sm text-brand-text dark:text-white placeholder:text-brand-text/40 dark:placeholder:text-gray-500 focus:outline-none focus:border-brand-orange/50 transition-colors font-body"
                     />
                     <svg
                       className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-text/40 dark:text-gray-500"
@@ -211,7 +192,7 @@ const BlogListing = () => {
                         <li key={cat.slug}>
                           <button
                             onClick={() => setActiveCategory(cat.slug)}
-                            className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-body transition-colors ${
+                            className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[10px] text-sm font-body transition-colors ${
                               isActive
                                 ? "bg-brand-orange/10 text-brand-orange font-display font-600"
                                 : "text-brand-text/70 dark:text-gray-400 hover:bg-brand-blue/8 dark:hover:bg-white/5"
@@ -232,7 +213,7 @@ const BlogListing = () => {
                   </ul>
                 </div>
 
-                <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand-blue to-brand-blue/90 dark:from-white/5 dark:to-white/10 border border-brand-blue/20 dark:border-white/8 p-5">
+                <div className="relative overflow-hidden rounded-[15px] bg-gradient-to-br from-brand-blue-deeper via-brand-blue-dark to-brand-blue p-6">
                   <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-brand-orange/15 blur-2xl"></div>
                   <div className="relative">
                     <h4 className="text-base font-display font-700 text-white mb-2">
@@ -245,7 +226,7 @@ const BlogListing = () => {
                       href="https://t.me/khmergisacademychannel"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-display font-600 px-4 py-2 bg-brand-orange text-white rounded-sm hover:bg-brand-orange/90 transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-sm bg-brand-orange px-4 py-2.5 text-xs font-display font-700 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover"
                     >
                       Telegram Channel
                     </Link>
@@ -255,7 +236,7 @@ const BlogListing = () => {
 
               <div id="blog-posts" className="scroll-mt-28">
                 {filteredPosts.length === 0 ? (
-                  <div className="bg-brand-blue/5 dark:bg-white/5 border border-dashed border-brand-blue/20 dark:border-white/10 rounded-2xl p-12 text-center">
+                  <div className="rounded-[15px] border border-dashed border-brand-blue/20 bg-brand-blue/5 p-12 text-center dark:border-white/10 dark:bg-white/5">
                     <p className="text-base font-display font-600 text-brand-text/60 dark:text-gray-400 mb-2">
                       {isEnglish ? "No articles match your search criteria" : "មិនមានអត្ថបទត្រូវនឹងលក្ខខណ្ឌស្វែងរក"}
                     </p>
@@ -278,7 +259,7 @@ const BlogListing = () => {
                               exit={{ opacity: 0, y: -10 }}
                               transition={{ duration: 0.4, delay: idx * 0.05 }}
                               data-language-switch
-                              className="tool-card bg-white dark:bg-white/5 rounded-2xl border border-brand-blue/8 dark:border-white/8 overflow-hidden group flex flex-col"
+                              className="group flex flex-col overflow-hidden rounded-[15px] border border-brand-blue/10 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-orange/40 hover:shadow-2xl dark:border-white/10 dark:bg-white/5"
                             >
                               <Link href={`/blog/${post.slug}`} className="block">
                                 <div className="relative aspect-[16/10] overflow-hidden bg-brand-blue/5 dark:bg-white/5">
@@ -300,11 +281,11 @@ const BlogListing = () => {
                                     </div>
                                   )}
                                   <span
-                                    className={`absolute top-3 left-3 text-xs font-display font-600 px-2.5 py-1 rounded-full border backdrop-blur-md ${categoryStyles[cat.color]}`}
+                                    className={`absolute top-3 left-3 text-xs font-display font-700 px-3 py-1.5 rounded-[5px] border backdrop-blur-md ${categoryStyles[cat.color]}`}
                                   >
                                     {getCategoryLabel(cat.slug)}
                                   </span>
-                                  <span className="absolute top-3 right-3 text-xs font-display font-600 px-2.5 py-1 rounded-md bg-black/60 text-white backdrop-blur-md">
+                                  <span className="absolute top-3 right-3 text-xs font-display font-700 px-3 py-1.5 rounded-[5px] bg-brand-blue-deeper/80 text-white backdrop-blur-md">
                                     {post.youtubeId ? "Video" : "Article"}
                                   </span>
                                 </div>
@@ -354,7 +335,7 @@ const BlogListing = () => {
                                   />
                                   <Link
                                     href={`/blog/${post.slug}`}
-                                    className="flex-1 inline-flex items-center justify-center gap-1.5 text-sm font-display font-600 px-3 py-2 rounded-sm bg-brand-orange text-white hover:bg-brand-orange/90 shadow-sm shadow-brand-orange/20 transition-all"
+                                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-sm bg-brand-orange px-3 py-2 text-sm font-display font-700 text-white shadow-[0_6px_14px_-6px_rgba(255,100,52,0.6)] transition-all hover:-translate-y-0.5 hover:bg-brand-orange-hover"
                                   >
                                     {post.youtubeId ? "Watch" : "Read"}
                                   </Link>
@@ -375,7 +356,7 @@ const BlogListing = () => {
                           type="button"
                           onClick={() => changePage(activePage - 1)}
                           disabled={activePage === 1}
-                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-sm border border-brand-blue/20 bg-white px-4 text-sm font-display font-600 text-brand-text/75 transition-all hover:border-brand-orange/40 hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-brand-orange/40 dark:hover:text-brand-orange"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[5px] border border-brand-blue/20 bg-white px-4 text-sm font-display font-600 text-brand-text/75 transition-all hover:border-brand-orange/40 hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-brand-orange/40 dark:hover:text-brand-orange"
                         >
                           <span aria-hidden="true">←</span>
                           <span>{isEnglish ? "Previous" : "មុន"}</span>
@@ -412,7 +393,7 @@ const BlogListing = () => {
                           type="button"
                           onClick={() => changePage(activePage + 1)}
                           disabled={activePage === totalPages}
-                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-sm border border-brand-blue/20 bg-white px-4 text-sm font-display font-600 text-brand-text/75 transition-all hover:border-brand-orange/40 hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-brand-orange/40 dark:hover:text-brand-orange"
+                          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-[5px] border border-brand-blue/20 bg-white px-4 text-sm font-display font-600 text-brand-text/75 transition-all hover:border-brand-orange/40 hover:text-brand-orange disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/10 dark:bg-white/5 dark:text-gray-300 dark:hover:border-brand-orange/40 dark:hover:text-brand-orange"
                         >
                           <span>{isEnglish ? "Next" : "បន្ទាប់"}</span>
                           <span aria-hidden="true">→</span>
@@ -425,7 +406,7 @@ const BlogListing = () => {
             </div>
           </div>
         </div>
-      </SectionWrapper>
+      </section>
     </main>
   );
 };
