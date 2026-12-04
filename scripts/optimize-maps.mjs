@@ -17,6 +17,10 @@ const MAPS = [
   { id: "pp-population", file: "Professional Map/Population Map of Phnom Penh.jpg" },
   { id: "choropleth", file: "Professional Map/cambodia.png" },
   { id: "rainfall", file: "Professional Map/Rainfall Distribution Map.jpg" },
+  { id: "hydrology", file: "Professional Map/Hydro_Final ft Basemap.jpg" },
+  { id: "kampong-thom", file: "Professional Map/KompongThom_ShelterOfHeart.png" },
+  { id: "soil", file: "Professional Map/SoilMap.jpg" },
+  { id: "landuse-plan", file: "Professional Map/Preypros LU PLanning Map.jpg" },
   { id: "vintage", file: "Professional Map/vintage cambodia.jpg" },
   { id: "cross-stitch", file: "Cross_Stitch_Style.jpg" },
   {
@@ -31,7 +35,10 @@ const MAPS = [
 
 const open = (f) => sharp(`${SRC}/${f}`, { limitInputPixels: false, sequentialRead: true });
 
+// Optional: node scripts/optimize-maps.mjs id1 id2 ... to rebuild only those maps.
+const only = process.argv.slice(2);
 for (const m of MAPS) {
+  if (only.length && !only.includes(m.id)) continue;
   let base;
   if (m.files) {
     // Posters: line the portraits up side by side on a white strip.
