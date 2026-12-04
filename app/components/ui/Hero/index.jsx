@@ -129,11 +129,10 @@ const Hero = () => {
   );
 };
 
+// Classroom photos only; maps live in the Map Gallery section below.
 const images = [
-  "/gallery/1.jpg", "/gallery/2.jpg", "/gallery/3.jpg", "/gallery/4.jpg",
-  "/gallery/5.jpg", "/gallery/6.jpg", "/gallery/7.jpg", "/gallery/8.jpg",
-  "/gallery/9.jpg", "/gallery/10.jpg", "/gallery/11.jpg", "/gallery/12.jpg",
-  "/gallery/13.jpg", "/gallery/14.jpg", "/gallery/15.jpg", "/gallery/16.jpg",
+  "/gallery/1.jpg", "/gallery/2.jpg", "/gallery/6.jpg",
+  "/gallery/7.jpg", "/gallery/10.jpg", "/gallery/11.jpg",
 ];
 
 const HorizontalSlidingShowcase = ({ onImgClick, isMobile }) => {
@@ -158,12 +157,12 @@ const HorizontalSlidingShowcase = ({ onImgClick, isMobile }) => {
           x: isPaused ? undefined : ["0%", "-50%"],
         }}
         transition={isMobile ? { duration: 0 } : {
-          duration: 60,
+          duration: 24,
           repeat: Infinity,
           ease: "linear",
           x: {
             repeat: Infinity,
-            duration: 60,
+            duration: 24,
             ease: "linear",
           }
         }}

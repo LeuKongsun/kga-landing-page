@@ -396,6 +396,29 @@ const TRANSLATION_ENTRIES = [
   ["ការបង្កើតកម្មវិធីដោយភាសា Python", "Develop Applications with Python"],
   ["ការធ្វើស្វ័យប្រវត្តិកម្មលំហូរការងារ", "Automate Workflows"],
   ["ព័ត៌មានសំខាន់ៗរបស់វគ្គសិក្សាមាននៅលើ Poster ខាងលើ។ សូមទាក់ទងមកយើងសម្រាប់កាលវិភាគ តម្លៃ និងការចុះឈ្មោះ។", "Key course information is shown on the poster above. Contact us for schedule, pricing, and registration details."],
+
+  // Map gallery
+  ["ផែនទីរបស់យើង", "Our Maps"],
+  ["វិចិត្រសាលផែនទី", "Map Gallery"],
+  ["ផែនទីដែលយើងបានបង្កើត ពីផែនទីរូបសណ្ឋាន ផែនទីប្រធានបទ រហូតដល់ផែនទីបែបសិល្បៈ។", "Maps we have created, from terrain and thematic maps to artistic designs."],
+  ["ទាំងអស់", "All"],
+  ["រូបសណ្ឋានដី", "Terrain"],
+  ["ផែនទីប្រធានបទ", "Thematic"],
+  ["បែបសិល្បៈ", "Stylized"],
+  ["ផែនទីរូបសណ្ឋានខេត្តកោះកុង", "Koh Kong Terrain Map"],
+  ["ផែនទីភូមិសាស្ត្រភាគខាងលិចនៃកម្ពុជា", "Topography of Western Cambodia"],
+  ["ផែនទីរូបសណ្ឋានកម្ពុជា", "Cambodia Relief Map"],
+  ["ផែនទីរូបសណ្ឋានស្រុកវាលវែង", "Veal Veng District Relief Map"],
+  ["ផែនទីរូបសណ្ឋានស្រុកទឹកឈូ", "Teuk Chhou District Relief Map"],
+  ["ផែនទីគម្របដីកម្ពុជា ឆ្នាំ ២០២៣", "Cambodia Land Cover 2023"],
+  ["ផែនទីប្រជាជនរាជធានីភ្នំពេញ", "Phnom Penh Population Map"],
+  ["ផែនទី Choropleth កម្ពុជា", "Cambodia Choropleth Map"],
+  ["ការបែងចែកទឹកភ្លៀង អាងទន្លេព្រែកត្នោត", "Prek Thnot Basin Rainfall Distribution"],
+  ["ផែនទីកម្ពុជាបែបបុរាណ", "Vintage Cambodia Map"],
+  ["ផែនទីកម្ពុជាបែប Cross Stitch", "Cambodia in Cross-Stitch Style"],
+  ["ប៉ូស្ទ័រផែនទីទីក្រុងភ្នំពេញ", "Phnom Penh City Map Posters"],
+  ["មើលរូបភាពពេញ", "View full size"],
+  ["មើលទិន្នន័យ GIS បើកចំហ", "Browse Open GIS Data"],
 ];
 
 const TRANSLATIONS = new Map(TRANSLATION_ENTRIES.map(([km, en]) => [normalize(km), en]));

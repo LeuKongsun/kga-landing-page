@@ -7,6 +7,7 @@ const CTA = dynamic(() => import("./components/ui/CTA"), { ssr: true });
 const Testimonials = dynamic(() => import("./components/ui/Testimonials"), { ssr: true });
 const Products = dynamic(() => import("./components/ui/Products"), { ssr: true });
 const ProjectPreview = dynamic(() => import("./components/ui/Project/ProjectPreview"), { ssr: true });
+const MapGallery = dynamic(() => import("./components/ui/MapGallery"), { ssr: true });
 const BlogPreview = dynamic(() => import("./components/ui/Blog/BlogPreview"), { ssr: true });
 const OpenKGAPreview = dynamic(() => import("./components/ui/OpenKGA/OpenKGAPreview"), { ssr: true });
 const Contact = dynamic(() => import("./components/ui/Contact"), { ssr: true });
@@ -24,6 +25,7 @@ export default function Home() {
         <Products />
       </div>
       <ProjectPreview />
+      <MapGallery />
       <div className="bg-brand-blue/[0.04] py-4 dark:bg-white/[0.02]">
         <BlogPreview />
       </div>
