@@ -14,6 +14,7 @@ export const arcgisProBasic = {
   title: "ArcGIS Pro Basic",
   price: "$99",
   oldPrice: "$179", // shown struck-out above the current price
+  promo: "Year-End Promotion", // badge shown next to the price on the catalog card
   priceNote: "តម្លៃសិក្សា",
   seats: "កន្លែងមានកំណត់",
   status: { label: "កំពុងបើកចុះឈ្មោះ", open: true },

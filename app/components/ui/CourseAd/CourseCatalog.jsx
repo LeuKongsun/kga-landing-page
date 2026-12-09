@@ -210,6 +210,7 @@ const CourseCatalog = () => {
                     ) : (
                       <p className="text-sm font-display font-700 text-brand-text dark:text-white">សូមទាក់ទងសួរតម្លៃ</p>
                     )}
+                    {c.promo && <span className="inline-flex items-center gap-1.5 rounded-[5px] bg-brand-orange px-3 py-1.5 text-xs font-display font-700 text-white shadow-md"><span aria-hidden="true">🎉</span>{c.promo}</span>}
                     {c.freeGift && <p className="max-w-[55%] text-right text-xs font-display font-700 leading-[1.6] text-brand-blue dark:text-sky-300">+ {c.freeGift}</p>}
                   </div>
                   )}
